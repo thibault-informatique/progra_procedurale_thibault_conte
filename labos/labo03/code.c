@@ -10,6 +10,7 @@
       SOMMAIRE DE code.c 
 *****************************/
 
+int getUserChoice(unsigned int minValue, unsigned int maxValue);
 
 /***  OUTILS GENERATION CODE ***/
 
@@ -36,6 +37,40 @@ void printHistoryCode(int nbOfTries, int codeLength, const int historyCode[][cod
    CODE DES FONCTIONS
 ***********************/
 
+
+int getUserChoice(unsigned int minValue, unsigned int maxValue)
+{
+    char buffer[20];
+    int userChoice;
+    bool isValid = false;
+ 
+    while (!isValid)
+    {
+        // etape 1 : lecture
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL)
+        {
+            // flux ferme (Ctrl+D, redirection) : on sort, sinon boucle infinie
+            fprintf(stderr, "Fin de flux d'entree\n");
+            exit(EXIT_FAILURE);
+        }
+
+        // etape 2 : purge si la saisie depassait le buffer
+        if (strchr(buffer, '\n') == NULL)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+        }
+
+        // etape 3 : validation
+        isValid = (sscanf(buffer, "%d", &userChoice) == 1) &&
+                  (userChoice >= (int)minValue)              &&
+                  (userChoice <= (int)maxValue);
+
+        if (!isValid)
+            fprintf(stderr, "Format attendu : 1 chiffre compris entre %u et %u\n", minValue, maxValue);
+    }
+    return userChoice;
+}
 
 /***  OUTILS GENERATION CODE ***/
 

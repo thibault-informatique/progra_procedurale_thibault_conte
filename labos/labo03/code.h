@@ -3,6 +3,9 @@
 
 #include <stdbool.h>
 
+// fonction + performante et sécurisée que scanf (recup saisie user pour un unsigned int), via IA pour tests et sécurité
+int getUserChoice(unsigned int minValue, unsigned int maxValue);
+
 /***  OUTILS GENERATION CODE ***/
 
 // transformer un code (nombre) depuis un integer vers un tableau de n digits (playerCode)

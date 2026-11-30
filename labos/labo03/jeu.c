@@ -37,8 +37,6 @@ static void printResultGame(bool victory, const int code[], int nbOfTries, int c
 
 /*** MECANIQUES DE JEU ***/
 
-int getUserChoice(unsigned int minValue, unsigned int maxValue);
-
 // amélioration de getUserChoice(): recuperation nombre ou commande (ici 'h' : historique)
 static bool getUserChoiceOrCommand(unsigned int minValue, unsigned int maxValue, char commandChar, int *choice);
 
@@ -252,40 +250,6 @@ static void launchGame(int codeLength, int maxTries, bool gameAgainstHuman)
     printResultGame(playerWins, trueCode, nbOfTries, codeLength);
 }
 
-
-int getUserChoice(unsigned int minValue, unsigned int maxValue)
-{
-    char buffer[20];
-    int userChoice;
-    bool isValid = false;
- 
-    while (!isValid)
-    {
-        // etape 1 : lecture
-        if (fgets(buffer, sizeof(buffer), stdin) == NULL)
-        {
-            // flux ferme (Ctrl+D, redirection) : on sort, sinon boucle infinie
-            fprintf(stderr, "Fin de flux d'entree\n");
-            exit(EXIT_FAILURE);
-        }
-
-        // etape 2 : purge si la saisie depassait le buffer
-        if (strchr(buffer, '\n') == NULL)
-        {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF);
-        }
-
-        // etape 3 : validation
-        isValid = (sscanf(buffer, "%d", &userChoice) == 1) &&
-                  (userChoice >= (int)minValue)              &&
-                  (userChoice <= (int)maxValue);
-
-        if (!isValid)
-            fprintf(stderr, "Format attendu : 1 chiffre compris entre %u et %u\n", minValue, maxValue);
-    }
-    return userChoice;
-}
 
 
 // amélioration de getUserChoice(): permet de retourner true si une commande est passée en premier char de la saisie user

@@ -15,8 +15,7 @@ void printMenu();
 
 /*** MECANIQUES DE JEU ***/
 
-// fonction + performante et sécurisée que scanf (recup saisie user pour un unsigned int), via IA pour tests et sécurité
-int getUserChoice(unsigned int minValue, unsigned int maxValue);
+
 
 /*** DIFFERENTS TYPES DE JEU ***/
 
