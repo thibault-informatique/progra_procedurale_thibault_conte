@@ -63,9 +63,9 @@ int main (void)
        displayMainPage();
 
 #if DEBUG
-        getUserChoice(0,5, &userChoice);           
+        getUserChoice(0,7, &userChoice);           
 #else
-       getUserChoice(0,4, &userChoice);            
+       getUserChoice(0,6, &userChoice);            
 #endif
         cleanBuffer();
 
@@ -87,8 +87,18 @@ int main (void)
             case 4 :
                 // stats
                 break;
+            case 5 :
+                if(saveParkInCsv(park, PATH_CSV_FILE) == 0)
+                    puts("\nSauvegarde du parc réussie");
+                else
+                    puts("\nEchec de la sauvegarde");
+                break;
+            case 6 :
+                // charger le parc
+                break;
+
 #if DEBUG
-            case 5:                
+            case 7:                
                 puts("\nTest isValidMask \n"); 
                 printDecimalIpv4((Ipv4){.address = IPV4(255,255,255,255)});
                 printf("masque de sous réseau: %s\n", isValidMask((Ipv4){.address= IPV4(255,255,255,255)})? "valide": "invalide");

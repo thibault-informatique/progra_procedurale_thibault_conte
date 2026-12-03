@@ -89,6 +89,55 @@ Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4
     device->status = status;
 
     return SUCCESS;
+
+}
+  /****************************
+  ******      GETTERS     *****
+  *****************************/
+
+void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[])
+{
+    assert(ipOut != NULL);
+
+    snprintf(ipOut, 16, "%u.%u.%u.%u",
+        (ipIn.address >> 24) & 0xFFu,
+        (ipIn.address >> 16) & 0xFFu,
+        (ipIn.address >> 8)  & 0xFFu,
+         ipIn.address        & 0xFFu);  
+}
+
+void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30])
+{
+    assert(statusOut != NULL);
+
+    switch (status)
+    {
+        case STATUS_ONLINE:      snprintf(statusOut, 30, "ONLINE");      break;
+        case STATUS_OFFLINE:     snprintf(statusOut, 30, "OFFLINE");     break;
+        case STATUS_MAINTENANCE: snprintf(statusOut, 30, "MAINTENANCE"); break;
+        case STATUS_FAILED:      snprintf(statusOut, 30, "FAILED");      break;
+        case STATUS_UNKNOWN:     snprintf(statusOut, 30, "UNKNOWN");     break;
+        default:                 snprintf(statusOut, 30, "UNKNOWN");     break;
+    }
+}
+
+void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20])
+{
+    assert(typeOut != NULL);
+
+    switch (type)
+    {
+        case ROUTER:       snprintf(typeOut, 20, "ROUTER");       break;
+        case SWITCH:       snprintf(typeOut, 20, "SWITCH");       break;
+        case FIREWALL:     snprintf(typeOut, 20, "FIREWALL");     break;
+        case SERVER:       snprintf(typeOut, 20, "SERVER");       break;
+        case WORKSTATION:  snprintf(typeOut, 20, "WORKSTATION");  break;
+        case PRINTER:      snprintf(typeOut, 20, "PRINTER");      break;
+        case ACCESS_POINT: snprintf(typeOut, 20, "ACCESS_POINT"); break;
+        case OTHER:        snprintf(typeOut, 20, "OTHER");        break;
+        case UNKNOWN:      snprintf(typeOut, 20, "UNKNOWN");      break;
+        default:           snprintf(typeOut, 20, "UNKNOWN");      break;
+    }
 }
 
 

@@ -316,19 +316,19 @@ unsigned short getPrefix(Ipv4 mask)
     return prefix;
 }
 
-NetworkCalcul calculateNetwork(Ipv4 address, Ipv4 mask)
+
+Return_code calculateNetwork(Ipv4 address, Ipv4 mask, NetworkCalcul *results)
 {
-    NetworkCalcul temp ;
-    Return_code result;
+    assert(results != NULL);
 
-        result = getNetworkAddress(address, mask, &temp.networkAddress);
-        if (result != SUCCESS)
-        {
-            printAddressError(result);
-            return ;
-        }
-        getBroadcast(address, mask, &temp.broadcastAddress);
-        getPrefix(mask);
+    Return_code rcResult = getNetworkAddress(address, mask, &results->networkAddress);
+    if (rcResult != SUCCESS)
+    {
+        printAddressError(rcResult);
+        return rcResult;
+    }
+    getBroadcast(address, mask, &results->broadcastAddress);
+    results->prefix = getPrefix(mask);
 
-    return temp;
+    return SUCCESS;
 }

@@ -356,6 +356,53 @@ void handleNetworkCalculMenu(Park *park)
     
 }
 
+//Sauvegarde le parc dans un fichier .csv
+// ATTENTION écrase ou crée un nouveau fichier au besoin
+// 0 si succès | -1 si erreur
+int saveParkInCsv(const Park *p, const char *filePath)
+{
+    assert(p != NULL && filePath != NULL);
+
+    char deviceAddress[16] = {'\0'};
+    char deviceSubnetMask[16] = {'\0'};
+    char deviceStatus[30] = {'\0'};
+    char deviceType[20] = {'\0'};
+
+    FILE *file = fopen(filePath, "w");
+
+    if(file == NULL) { perror(filePath); return -1;}
+
+    // 1) création en-tête fichier csv
+    fprintf(file, "name;device_type;device_status;ipv4_address;subnet_mask;\n");
+
+    // 2) insertion d'un device par ligne
+    for (int i = 0; i < p->nbOfDevice; i++)
+    {
+        getDeviceTypeFromEnumToString(p->device[i].type, deviceType);
+        getDeviceStatusFromEnumToString(p->device[i].status, deviceStatus);
+        getDeviceIpv4FromStructToString(p->device[i].ipAddress, deviceAddress);
+        getDeviceIpv4FromStructToString(p->device[i].subnet_mask, deviceSubnetMask);
+        
+        fprintf(file,"%s;%s;%s;%s;%s\n",
+            p->device[i].name,
+            deviceType,
+            deviceStatus,
+            deviceAddress,
+            deviceSubnetMask);             
+    }
+
+    if (fclose(file) != 0)   // flush + fermeture, détecte aussi les erreurs d'écriture
+    {
+        perror(filePath);
+        return -1;
+    }
+
+
+    return 0;
+}
+
+
+
 void handleAddDevice(Park *park)
 {
     assert (park != NULL);

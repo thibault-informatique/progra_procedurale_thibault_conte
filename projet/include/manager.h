@@ -32,6 +32,8 @@ void handleDeviceMenu(Park *park);
 
 void handleNetworkCalculMenu(Park *park);
 
+int saveParkInCsv(const Park *p, const char *filePath);
+
 //void handleAddDevce(Park *park);
 void handleAddDevice(Park *park);
 

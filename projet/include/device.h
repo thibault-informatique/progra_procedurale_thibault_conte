@@ -80,7 +80,9 @@
     
 
     /*** SETTERS ***/
+    
     // nom - type - ADRESSE IP - MASQUE - STATUT
+
     Return_code setDeviceName(Device *device, const char newName[]);    
 
     void setDeviceType(Device *device, Device_type newType);
@@ -88,6 +90,12 @@
     Return_code setDeviceIpAddressAndMask(Device *device, Ipv4 address, Ipv4 mask);
 
     void setDeviceStatus(Device *device, Device_status newStatus);
+
+    /*** GETTERS ***/
+
+    void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[16]);
+    void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30]);
+    void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20]);
 
     // TODO après cours double **
     Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4 ip, Ipv4 mask, Device_status status);

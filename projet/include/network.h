@@ -40,6 +40,6 @@ Return_code getBroadcast(Ipv4 ip, Ipv4 mask, Ipv4 *broadcastAddress);
 unsigned short getPrefix(Ipv4 mask);
 
 // récupérer les résultats des calculs réseaux dans une structure
-NetworkCalcul calculateNetwork(Ipv4 address, Ipv4 mask);
+Return_code calculateNetwork(Ipv4 address, Ipv4 mask, NetworkCalcul *results);
 
 #endif

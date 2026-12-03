@@ -71,8 +71,9 @@ void displayMainPage(void)
     printf_s(BOLD "\t\t\t[ Menu ]\n" RESET);
     printf_s("   1) Gestion du parc     2) Recherche (filtre/tri)\n");
     printf_s("   3) Calculs réseau      4) Statistiques \n");
+    printf_s("   5) Sauvegarde          6) Charger le parc \n");
 #if DEBUG
-    puts("   5) test debug");
+    puts("   7) test debug");
 #endif 
     printf_s("   0) Quitter\n\n");
 
