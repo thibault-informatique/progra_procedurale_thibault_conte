@@ -27,14 +27,19 @@ int main (void)
 
     bool runningProg = true;
     int userChoice = -1;
+
+    Park park = {0};
+
     // Ipv4 mask = {.address = IPV4(128,0,1,0)};    
-    Device routeur1 = {{"Routeur maison"}, ROUTER, {.address = IPV4(192,168,1,1)}, {.address = IPV4(255,255,255,0)}, STATUS_ONLINE};
+
+    // DATA test sans lecture écriture dans fichier csv
+    /* Device routeur1 = {{"Routeur maison"}, ROUTER, {.address = IPV4(192,168,1,1)}, {.address = IPV4(255,255,255,0)}, STATUS_ONLINE};
     Device switch1 = {{"Switch maison"}, SWITCH, {.address = IPV4(192,168,1,2)}, {.address = IPV4(255,255,255,0)}, STATUS_ONLINE};
     Device pc1 = {{"PC bureau"}, WORKSTATION, {.address = IPV4(192,168,1,10)}, {.address = IPV4(255,255,255,0)}, STATUS_OFFLINE};
     Device printer1 = {{"Imprimante brother DCP-L3560CDW"}, PRINTER, {.address = IPV4(192,168,1,254)}, {.address = IPV4(255,255,255,0)}, STATUS_MAINTENANCE};
     Device server1 = {{"NAS"}, SERVER, {.address = IPV4(192,168,1,2)}, {.address = IPV4(255,255,255,0)}, STATUS_FAILED};
 
-    Park park[PARK_LENGTH];
+    
 
     // INIT PARK ET AJOUT MANUEL DEVICES
     if(!initPark(park))
@@ -55,7 +60,7 @@ int main (void)
     if(addDevice(park, &server1) != SUCCESS)
         fprintf(stderr, "Erreur ajout équipement au parc\n");
 
-
+    */
 
     // MENU PRINCIPAL
     do
@@ -76,25 +81,28 @@ int main (void)
                 displayEndMessage();               
                 break;
             case 1 :                
-                handleDeviceMenu(park);
+                handleDeviceMenu(&park);
                 break;
             case 2 : 
                 // recherche d'un élément
                 break;
             case 3 :
-                handleNetworkCalculMenu(park);
+                handleNetworkCalculMenu(&park);
                 break;
             case 4 :
                 // stats
                 break;
             case 5 :
-                if(saveParkInCsv(park, PATH_CSV_FILE) == 0)
+                if(saveParkInCsv(&park, PATH_CSV_FILE) == 0)
                     puts("\nSauvegarde du parc réussie");
                 else
                     puts("\nEchec de la sauvegarde");
                 break;
             case 6 :
-                // charger le parc
+                if(loadParkFromCsv(&park, PATH_CSV_FILE) == 0)
+                     puts("\nChargement réussi");
+                else
+                    puts("\nEchec du chargement");
                 break;
 
 #if DEBUG

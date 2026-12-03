@@ -15,6 +15,8 @@ typedef struct
 }NetworkCalcul;
 
 
+bool isDecimalBetween0And255(const int nb);
+
 Return_code checkLocalAddress(Ipv4 ip, Ipv4 mask);
 
 bool isSameSubnet(Ipv4 newIp, Ipv4 mask, Ipv4 networkAddress);

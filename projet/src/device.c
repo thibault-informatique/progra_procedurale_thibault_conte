@@ -106,6 +106,43 @@ void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[])
          ipIn.address        & 0xFFu);  
 }
 
+Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut)
+{
+    assert(ipIn != NULL && ipOut != NULL);
+
+    int octet1;
+    int octet2;
+    int octet3;
+    int octet4;
+
+    int pos;
+
+    // etape 1 : recup des 4 octets depuis le tab de char buffer
+    // %n récupère le nbre de caractère consommé par sscanf
+    // si nbre de caractère < taille buffer alors il reste des éléments excédentaires
+    if(sscanf(ipIn, "%d.%d.%d.%d%n", &octet1, 
+                                        &octet2, 
+                                        &octet3, 
+                                        &octet4,
+                                        &pos) != 4)
+        return ERR_INVALID_DECIMAL_ADDRESS;
+
+    // étape 2: sila string ipIn plus grande que pos alors valeur reçue trop grande
+    if(pos != strlen(ipIn))
+        return ERR_INVALID_DECIMAL_ADDRESS;
+
+    // etape 3 : vérifier que chaque octet soit compris dans la plage autorisée 0 à 255
+    if(!isDecimalBetween0And255(octet1) ||
+       !isDecimalBetween0And255(octet2) ||
+       !isDecimalBetween0And255(octet3) ||
+       !isDecimalBetween0And255(octet4))
+        return ERR_OCTET_SIZE;
+   
+    ipOut->address = IPV4(octet1, octet2, octet3, octet4);
+
+    return SUCCESS;
+}
+
 void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30])
 {
     assert(statusOut != NULL);
@@ -119,6 +156,18 @@ void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30])
         case STATUS_UNKNOWN:     snprintf(statusOut, 30, "UNKNOWN");     break;
         default:                 snprintf(statusOut, 30, "UNKNOWN");     break;
     }
+}
+
+Device_status getDeviceStatusFromStringToEnum(const char *statusStr)
+{
+    assert(statusStr != NULL);
+
+    if (strcmp(statusStr, "ONLINE") == 0)      return STATUS_ONLINE;
+    if (strcmp(statusStr, "OFFLINE") == 0)     return STATUS_OFFLINE;
+    if (strcmp(statusStr, "MAINTENANCE") == 0) return STATUS_MAINTENANCE;
+    if (strcmp(statusStr, "FAILED") == 0)      return STATUS_FAILED;
+
+    return STATUS_UNKNOWN;   // pour toute valeur inattendue
 }
 
 void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20])
@@ -140,6 +189,21 @@ void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20])
     }
 }
 
+Device_type getDeviceTypeFromStringToEnum(const char *typeStr)
+{
+    assert(typeStr != NULL);
+
+    if (strcmp(typeStr, "ROUTER") == 0)       return ROUTER;
+    if (strcmp(typeStr, "SWITCH") == 0)       return SWITCH;
+    if (strcmp(typeStr, "FIREWALL") == 0)     return FIREWALL;
+    if (strcmp(typeStr, "SERVER") == 0)       return SERVER;
+    if (strcmp(typeStr, "WORKSTATION") == 0)  return WORKSTATION;
+    if (strcmp(typeStr, "PRINTER") == 0)      return PRINTER;
+    if (strcmp(typeStr, "ACCESS_POINT") == 0) return ACCESS_POINT;
+    if (strcmp(typeStr, "OTHER") == 0)        return OTHER;
+
+    return UNKNOWN;   // pour toute valeur inattendue
+}
 
   /****************************
   ******       PARK       *****

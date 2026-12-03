@@ -8,7 +8,6 @@
 #include "display.h" 
 #include "manager.h"
 
-static bool isDecimalBetween0And255(const int nb);
 static bool isNetworkAddress(Ipv4 address, Ipv4 mask);
 static bool isBroadcastAddress(Ipv4 address, Ipv4 mask);
 static bool isLoopBackIPv4Address(Ipv4 address);
@@ -20,7 +19,7 @@ static bool isLimitedBroadcast(Ipv4 address);
 static bool isThisNetworkAddress(Ipv4 address);
 
 // octet reçu (int) compris entre 0 et 255 => utilisé dans les saisies IPv4 en décimal
-static bool isDecimalBetween0And255(const int nb)
+bool isDecimalBetween0And255(const int nb)
 {
     return nb >= 0 && nb <= 255;
 }

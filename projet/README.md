@@ -1,5 +1,7 @@
 # TODO 14/11/26
 
+1. gerer affichage parc réseau vide !
+
 4. Recherche, filtre, tri (consigne 3.2)
 
 Recherche par nom (déjà fait via findDevice), par IP; filtres par type/état; tris (nom, IP, type). C'est là que tu pourras utiliser la transmission de fonctions en argument (critère d'évaluation) — ex. Device* findDeviceBy(Park*, bool (*predicate)(const Device*)).

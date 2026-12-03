@@ -94,8 +94,14 @@
     /*** GETTERS ***/
 
     void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[16]);
+    Return_code getDeviceIpv4FromStringToStruct(char ipIn[], Ipv4 *ipOut);
+
     void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30]);
-    void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20]);
+    Device_type getDeviceTypeFromStringToEnum(const char *typeStr);
+
+    void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20]);    
+    Device_status getDeviceStatusFromStringToEnum(const char *statusStr);
+
 
     // TODO après cours double **
     Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4 ip, Ipv4 mask, Device_status status);
