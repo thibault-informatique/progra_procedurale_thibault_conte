@@ -141,6 +141,13 @@ int sauvegarderParc(const Park *p, const char *chemin)
             deviceSubnetMask);             
     }
 
+    if (fclose(file) != 0)   // flush + fermeture, détecte aussi les erreurs d'écriture
+    {
+        perror(chemin);
+        return -1;
+    }
+
+
     return 0;
 }
 
