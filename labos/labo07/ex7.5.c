@@ -146,7 +146,10 @@ int supprimer(Noeud **tete, int valeur)
         if(noeudPrec->suivant->valeur == valeur)
             break;
 
-    // si on a parcouru jusqu'au dernier et pas 
+    // si noeudPrec est devenu le dernier élément de la liste 
+    // alors c'est que la valeur du dernier élément ne correspondait pas à la valeur recherchée
+    // car cela a été testé à l'itération précédente
+    // et alors noeudPrec serait à l'avant-dernière position de la liste donc le if ne serait pas vrai ici
     if(noeudPrec->suivant == NULL)
         return 0;
 
