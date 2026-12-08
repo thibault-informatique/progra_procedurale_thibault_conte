@@ -44,8 +44,10 @@ Décembre 2026
 - en ligne de commandes, en paramètres lors du lancement du programme
 
  => utiliser argc / argv pour récupérer les arguments via
-    --help : info général du programme
-    --add : add a device
-    --show: affiche le parc d'équipements
+    -h : info général du programme
+    -v : infos projet 2026 PP
+    -a : add a device
+    -s: affiche le parc d'équipements
 
+- charger , sauvegarder des fichiers au choix
 
