@@ -28,9 +28,9 @@ int main (void)
     bool runningProg = true;
     int userChoice = -1;
 
-    Park *park = NULL;
+    Park park;
 
-    initParkList(park);
+    initParkList(&park);
 
     // Ipv4 mask = {.address = IPV4(128,0,1,0)};    
 
@@ -61,25 +61,25 @@ int main (void)
                 displayEndMessage();               
                 break;
             case 1 :                
-                handleDeviceMenu(park);
+                handleDeviceMenu(&park);
                 break;
             case 2 : 
                 // recherche d'un élément
                 break;
             case 3 :
-                handleNetworkCalculMenu(park);
+                handleNetworkCalculMenu(&park);
                 break;
             case 4 :
                 // stats
                 break;
             case 5 :
-                if(saveParkInCsv(park, PATH_CSV_FILE) == 0)
+                if(saveParkInCsv(&park, PATH_CSV_FILE) == 0)
                     puts("\nSauvegarde du parc réussie");
                 else
                     puts("\nEchec de la sauvegarde");
                 break;
             case 6 :
-                if(loadParkFromCsv(park, PATH_CSV_FILE) == 0)
+                if(loadParkFromCsv(&park, PATH_CSV_FILE) == 0)
                      puts("\nChargement réussi");
                 else
                     puts("\nEchec du chargement");

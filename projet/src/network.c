@@ -257,7 +257,7 @@ Return_code setDecimalIpv4Address(Ipv4 *newIp)
     buffer[strcspn(buffer,"\n")] = '\0';
 
     // étape 5: si buffer plus grand que pos alors saisie user trop grande
-    if(pos != strlen(buffer))
+    if(pos != (int)strlen(buffer))
         return ERR_INVALID_DECIMAL_ADDRESS;
 
     // etape 6 : vérifier que chaque octet soit compris dans la plage autorisée 0 à 255

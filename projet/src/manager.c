@@ -281,6 +281,7 @@ void handleDeviceMenu(Park *park)
     }
 }
 
+// TODO depuis une adresse
 void handleNetworkCalculMenu(Park *park)
 {
     assert(park != NULL);
