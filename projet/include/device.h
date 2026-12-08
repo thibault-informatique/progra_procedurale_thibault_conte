@@ -134,6 +134,6 @@
     int addDeviceParkSortedByName(Park *park,Device newDevice);
     int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
 
-   
+    bool removeDeviceFromList(Park *park, const char name[]);
 
 #endif

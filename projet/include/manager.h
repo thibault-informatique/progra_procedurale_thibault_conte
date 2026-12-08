@@ -5,6 +5,8 @@
 #include "constants.h"
 
 void cleanBuffer();
+
+
 /***  Getters ***/
 
 // version simplifiée getUserChoice
@@ -18,6 +20,9 @@ bool getName(char *name, int nameLength);
 /*** Setters ***/
 Device_type setType();
 Device_status setStatus();
+
+
+
 
 /*** HANDLERS CREATE-UPDATE ***/
 Return_code handleCreateDevice(Device *device);

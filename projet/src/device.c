@@ -303,7 +303,7 @@ void initParkList(Park *park)
 // - parc vide
 // - insertion en tête vs au milieu /fin
 // - doublon 
-int addDeviceParkSortByName(Park *park,Device newDevice)
+int addDeviceParkSortedByName(Park *park,Device newDevice)
 {
     assert (park!= NULL);
 
@@ -334,8 +334,7 @@ int addDeviceParkSortByName(Park *park,Device newDevice)
 
     /*** cas 2 ***/
 
-    // ajouter par ordre alphabétique
-    // via strcmp
+    // rechercher emplacement via l ordre alphabétique et strcmp
 
     Device *prev = NULL;
     Device *current = park->header;
@@ -370,4 +369,71 @@ int addDeviceParkSortByName(Park *park,Device newDevice)
     park->nbOfDevice++;
 
     return 0;
+}
+
+
+// 4 cas à gérer
+// - parc vide
+// - élément non trouvé
+// - suppression de la tête
+// - suppression au milieu et queue
+bool removeDeviceFromList(Park *park, const char name[])
+{
+    assert(park != NULL && name != NULL);
+
+    /*** cas 1 ***/
+    // parc vide
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Parc vide: aucun élément à supprimer\n");
+        return false;
+    }
+
+    /***********************************************/
+    // détecter la position de l'élément à supprimer
+    /***********************************************/
+
+    Device *prev = NULL;
+    Device *current = park->header;
+
+    // rechercher emplacement via l ordre alphabétique et strcmp
+    // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
+    while(current != NULL && strcmp(name, current->name) >0)
+    {
+        prev = current;
+        current = current->suivant;
+    }  
+
+    /*** cas 2 ***/
+    // élément introuvable
+    // si on a fait tout le tour de la liste ou si aucune correspondance
+    if (current == NULL || strcmp(name, current->name) != 0)
+        return false;
+
+
+    /*** cas 3 ***/
+    // noeud à supprimer = tête de liste
+   
+    if(prev == NULL)
+    {
+        Device *temp = park->header;
+        park->header = park->header->suivant;
+
+        park->nbOfDevice--;
+
+        free(temp);
+        return true;
+    }
+
+   
+    /*** cas 4 et 5***/
+    // suppression milieu et fin de liste
+    // identique car si fin de liste, current->suivant == NULL
+
+    prev->suivant = current->suivant;
+    free(current);
+    park->nbOfDevice--;
+
+    return true;
 }
