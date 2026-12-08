@@ -70,11 +70,13 @@
         Ipv4 subnet_mask;
         Device_status status;
 
+        struct Device *suivant;
+
     } Device;
 
     typedef struct 
     {
-        Device device[PARK_LENGTH];
+        Device *header;
         int nbOfDevice;
     } Park;
     
@@ -108,8 +110,9 @@
 
 
 
+    // TODO PARK à mettre dans le manager / park_manager.h et .c
     /****************************
-    ******  CRUD  PARK      *****
+    ******  CRUD  PARK TAB  *****
     *****************************/
     bool initPark(Park *park);
 
@@ -121,7 +124,16 @@
     bool updateDevice(Park *park, Device* device);
     bool removeDevice(Park *park, const char name[]);
     
-   
+    /****************************
+    ******  CRUD  PARK TAB  *****
+    *****************************/
+
+    void initParkList(Park *park);
+
+    /*** PARK LISTE CHAINEE***/
+    int addDeviceParkSortedByName(Park *park,Device newDevice);
+    int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
+
    
 
 #endif

@@ -285,3 +285,89 @@ bool removeDevice(Park *park, const char name[])
     // si pas trouvé
     return false;
 }
+
+
+    /****************************
+    ******  CRUD  PARK TAB  *****
+    *****************************/
+
+void initParkList(Park *park)
+{
+    assert (park != NULL);   
+
+    park->header = NULL;
+    park->nbOfDevice = 0;
+}
+
+//  gestion nécessaire
+// - parc vide
+// - insertion en tête vs au milieu /fin
+// - doublon 
+int addDeviceParkSortByName(Park *park,Device newDevice)
+{
+    assert (park!= NULL);
+
+    // allocation dynamique
+    Device *new = (Device*) malloc (sizeof(*new));
+
+    if(new == NULL)
+    {
+        fprintf(stderr, "Erreur allocation dynamique dans addDevceParkSortByName()\n");
+        return -1;
+    }
+
+    *new = newDevice;
+
+    /*** cas 1 parc vide ***/
+
+    if(park->nbOfDevice == 0)
+    {
+        // copie du device dans le noeud alloué
+        
+        new->suivant = NULL;
+        // ajout au parc
+        park->header = new;
+        park->nbOfDevice++;
+
+        return 0;
+    }
+
+    /*** cas 2 ***/
+
+    // ajouter par ordre alphabétique
+    // via strcmp
+
+    Device *prev = NULL;
+    Device *current = park->header;
+
+    // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
+    while(current != NULL && strcmp(newDevice.name, current->name) >0)
+    {
+        prev = current;
+        current = current->suivant;
+    }  
+
+
+    // si noms identiques => erreur
+    // il faut exclure current != NULL pour éviter de faire planter strcmp
+    if (current != NULL && strcmp(newDevice.name, current->name) == 0)
+    {
+        fprintf(stdout, "Erreur le nom existe déjà");
+
+        free(new);
+        return -1;
+    }
+    
+    // on doit l'insérer alors entre le précédent et l'actuel
+    new->suivant = current;
+
+    // si nouvel élément prend la place du header
+    if(prev == NULL)
+        park->header = new;
+    else   
+        prev->suivant = new;
+
+    park->nbOfDevice++;
+
+    return 0;
+}
