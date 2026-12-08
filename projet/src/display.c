@@ -388,10 +388,11 @@ void displayPark(Park *park)
         return;
     }
 
-    for (int i = 0; i< park->nbOfDevice; i++)
+    int nb = 1;
+    for(const Device *temp = park->header; temp != NULL; temp = temp->suivant)
     {
-        printf(BOLD "Equipement n°%d\n" RESET, i + 1);
-        printDevice(&park->device[i]);
+        printf(BOLD "Equipement n°%d\n" RESET, nb++);
+        printDevice(temp);
     }
 }
 
@@ -405,9 +406,10 @@ void displayNameAndAddressFromPark(Park *park)
         return;
     }
 
-    for (int i = 0; i< park->nbOfDevice; i++)
+    int nb = 1;
+    for(const Device *temp = park->header; temp != NULL; temp = temp->suivant)
     {
-        printf(BOLD "Equipement n°%d\n" RESET, i + 1);
-        printDeviceNameAndAddress(&park->device[i]);
+        printf(BOLD "Equipement n°%d\n" RESET, nb++);
+        printDeviceNameAndAddress(temp);
     }
 }

@@ -517,20 +517,21 @@ void handleReadDevice(Park *park)
         return;
     }
 
-    int indexDevice;
-    char device[DEVICE_NAME_LENGTH];
+    char deviceName[DEVICE_NAME_LENGTH];
 
     displayCrudMenu(DISPLAY_READ);
 
-    if(!getName(device, DEVICE_NAME_LENGTH))
+    if(!getName(deviceName, DEVICE_NAME_LENGTH))
         return;  
 
-    indexDevice = findDevice(park, device);
+    Device *prev = NULL;
+    Device *currentDevice = NULL;
 
-    if (indexDevice >=0)
-        printDevice(&park->device[indexDevice]);
-    else
+    if(!findDeviceIntoList(park, deviceName, &prev, &currentDevice))
         fprintf(stdout,"Equipement non trouvé\n");
+    else
+        printDevice(currentDevice);
+        
 }
 
 void handleUpdateDevice(Park *park)
@@ -546,7 +547,7 @@ void handleUpdateDevice(Park *park)
     }
 
     // declaration variables points 1 et 2
-    char device[DEVICE_NAME_LENGTH];
+    char deviceName[DEVICE_NAME_LENGTH];
     int indexDevice;
 
     int userChoice = -1;
@@ -556,20 +557,24 @@ void handleUpdateDevice(Park *park)
     // 1. Choix de l'équipement à modifier
     displayCrudMenu(DISPLAY_UPDATE);
 
-        if(!getName(device, DEVICE_NAME_LENGTH))
+        if(!getName(deviceName, DEVICE_NAME_LENGTH))
     {
         fprintf(stderr, "Erreur retour getName appelé par handleUpdateDevice()\n");
         return;
     }
 
-    if((indexDevice = findDevice(park, device)) == -1)
+    Device *prev = NULL;
+    Device *currentDevice = park->header;
+
+    if((indexDevice = findDeviceIntoList(park, deviceName, &prev, &currentDevice)) == -1)
     {
         fprintf(stdout,"Equipement non trouvé\n");
         return;
     }
 
+
 #if DEBUG
-        printDevice(&park->device[indexDevice]);
+        printDevice(currentDevice);
 #endif
         
 
@@ -597,7 +602,7 @@ void handleUpdateDevice(Park *park)
 
                 do
                 {
-                   if((result = handleCreateOrUpdateName(&park->device[indexDevice])) != SUCCESS)
+                   if((result = handleCreateOrUpdateName(currentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -610,7 +615,7 @@ void handleUpdateDevice(Park *park)
             case 2: 
                 do
                 {
-                   if((result = handleCreateOrUpdateType(&park->device[indexDevice])) != SUCCESS)
+                   if((result = handleCreateOrUpdateType(currentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -623,7 +628,7 @@ void handleUpdateDevice(Park *park)
             case 3: 
                 do
                 {
-                   if((result = handleCreateOrUpdateAddressAndMask(&park->device[indexDevice])) != SUCCESS)
+                   if((result = handleCreateOrUpdateAddressAndMask(currentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -636,7 +641,7 @@ void handleUpdateDevice(Park *park)
             case 4:
                  do
                 {
-                   if((result = handleCreateOrUpdateStatus(&park->device[indexDevice])) != SUCCESS)
+                   if((result = handleCreateOrUpdateStatus(currentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();

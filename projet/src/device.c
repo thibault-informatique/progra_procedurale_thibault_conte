@@ -410,7 +410,11 @@ int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, De
 
 bool updateDeviceFromList(Park *park, Device* device)
 {
+    assert (park != NULL && device != NULL);
+
+    displayCrudMenu(DISPLAY_UPDATE);
     
+    return true;
 }
 
 // 4 cas à gérer
