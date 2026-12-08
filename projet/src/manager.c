@@ -322,8 +322,9 @@ void handleNetworkCalculMenu(Park *park)
                         break;
                     }
 
+                    Device *prev = NULL, *current = NULL;
                     // trouver le device dans le parc
-                    if((deviceIndexInPark = findDevice(park, deviceName)) < 0)
+                    if((deviceIndexInPark = findDeviceIntoList(park, deviceName, &prev, &current)) < 0)
                         deviceChoose = false;
                     else
                         // handleCalcul (Ipv4 address)
@@ -503,7 +504,7 @@ void handleAddDevice(Park *park)
 #endif
 
     /*** Ajout au parc ***/
-    if((result = addDevice(park, &temp)) == ERR_PARK_FULL)
+    if((result = addDeviceParkSortedByName(park, temp)) == ERR_PARK_FULL)
         fprintf(stdout, "\nAjout impossible : parc plein\n");
     else if(result == SUCCESS)
         fprintf(stdout, "\nAppareil ajouté avec succès!\n");
@@ -681,7 +682,7 @@ void handleRemoveDevice(Park *park)
         return;
     }
 
-    if(removeDevice(park, deviceToBeRemoved))
+    if(removeDeviceFromList(park, deviceToBeRemoved))
         fprintf(stdout, "\nEquipement : %s retiré avec succès!\n", deviceToBeRemoved);
     else
         fprintf(stdout, "\nEquipement non trouvé\n");

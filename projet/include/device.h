@@ -62,7 +62,7 @@
         
     } Device_status;
 
-    typedef struct 
+    typedef struct Device
     {
         char name[DEVICE_NAME_LENGTH];
         Device_type type;
