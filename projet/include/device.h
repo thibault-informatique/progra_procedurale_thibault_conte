@@ -111,19 +111,7 @@
 
 
     // TODO PARK à mettre dans le manager / park_manager.h et .c
-    /****************************
-    ******  CRUD  PARK TAB  *****
-    *****************************/
-    bool initPark(Park *park);
 
-    // CRUD
-    Return_code addDevice(Park *park, Device *device);
-
-    // si device trouvé => retourne sa position (index) dans le park , -1 sinon
-    int findDevice(Park *park, const char name[]);
-    bool updateDevice(Park *park, Device* device);
-    bool removeDevice(Park *park, const char name[]);
-    
     /****************************
     ******  CRUD  PARK LISTE  *****
     *****************************/
