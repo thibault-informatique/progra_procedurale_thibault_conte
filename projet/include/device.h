@@ -141,4 +141,6 @@
 
     int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
 
+    void freePark(Park *park);
+
 #endif

@@ -342,12 +342,7 @@ void handleNetworkCalculMenu(Park *park)
     }
     // 2) depuis saisie adresse réseau
     else
-        addressChoose = true;
-
-
-
-
-    
+        addressChoose = true;    
 }
 
 //Sauvegarde le parc dans un fichier .csv
@@ -370,15 +365,15 @@ int saveParkInCsv(const Park *p, const char *filePath)
     fprintf(file, "name;device_type;device_status;ipv4_address;subnet_mask;\n");
 
     // 2) insertion d'un device par ligne
-    for (int i = 0; i < p->nbOfDevice; i++)
+    for(const Device *temp = p->header; temp != NULL; temp = temp->suivant)
     {
-        getDeviceTypeFromEnumToString(p->device[i].type, deviceType);
-        getDeviceStatusFromEnumToString(p->device[i].status, deviceStatus);
-        getDeviceIpv4FromStructToString(p->device[i].ipAddress, deviceAddress);
-        getDeviceIpv4FromStructToString(p->device[i].subnet_mask, deviceSubnetMask);
+        getDeviceTypeFromEnumToString(temp->type, deviceType);
+        getDeviceStatusFromEnumToString(temp->status, deviceStatus);
+        getDeviceIpv4FromStructToString(temp->ipAddress, deviceAddress);
+        getDeviceIpv4FromStructToString(temp->subnet_mask, deviceSubnetMask);
         
         fprintf(file,"%s;%s;%s;%s;%s\n",
-            p->device[i].name,
+            temp->name,
             deviceType,
             deviceStatus,
             deviceAddress,
@@ -402,7 +397,6 @@ int loadParkFromCsv(Park *p, const char *filePath)
     assert(p != NULL && filePath != NULL);
 
     char ligne[256] = {'\0'};
-    int i = 0; // indice pour le numéro du Device
     int numLigne = 0; // numéro de ligne lue dans le .csv
 
     // ouverture fichier
@@ -411,14 +405,20 @@ int loadParkFromCsv(Park *p, const char *filePath)
 
     if (f == NULL) { perror(filePath); return -1;}
 
+    // libérer le parc antérieur et puis réinitialiser le parc
+    freePark(p);
+    initParkList(p);
+
     // on saute l'en-tête du .csv    
     fgets(ligne , sizeof(ligne), f);
 
     // lecture et récupération des données ligne par ligne tant que pas EOF et que place dans le parc
-    while (fgets(ligne, sizeof(ligne), f) && i < PARK_LENGTH)
+    while (fgets(ligne, sizeof(ligne), f))
     {
         // decla variable temp 
         // pour stockage des strings temporaires avant conversion en struct Device_type, _status ou IPv4
+
+        Device temp = {0};
 
         char deviceAddress[16] = {'\0'};
         char deviceSubnetMask[16] = {'\0'};
@@ -433,7 +433,7 @@ int loadParkFromCsv(Park *p, const char *filePath)
         // si ligne anormale, on la saute
         // [^;\r\n] pour exclure si dernier caractère retour à la ligne dans ligne du .csv
         if(sscanf(ligne, "%49[^;];%19[^;];%29[^;];%15[^;];%15[^;\r\n]",
-            p->device[i].name,
+            temp.name,
             deviceType,
             deviceStatus,
             deviceAddress,
@@ -445,27 +445,30 @@ int loadParkFromCsv(Park *p, const char *filePath)
         else
         {
             // conversion de string vers Device_type
-            p->device[i].type = getDeviceTypeFromStringToEnum(deviceType);
+            temp.type = getDeviceTypeFromStringToEnum(deviceType);
             // conversion de string vers Device_status
-            p->device[i].status = getDeviceStatusFromStringToEnum(deviceStatus);
+            temp.status = getDeviceStatusFromStringToEnum(deviceStatus);
             
             // 2x conversion de string vers struct Ipv4
 
-            if(getDeviceIpv4FromStringToStruct(deviceAddress, &p->device[i].ipAddress) != SUCCESS)
+            if(getDeviceIpv4FromStringToStruct(deviceAddress, &temp.ipAddress) != SUCCESS)
             {
                 fprintf(stderr, "Erreur conversion IPv4 de string vers struct dans chargerparc()");
                 fclose(f);
                 return -1;
             }
             
-            if(getDeviceIpv4FromStringToStruct(deviceSubnetMask, &p->device[i].subnet_mask) != SUCCESS)
+            if(getDeviceIpv4FromStringToStruct(deviceSubnetMask, &temp.subnet_mask) != SUCCESS)
             {
                 fprintf(stderr, "Erreur conversion IPv4 de string vers struct dans chargerparc()");
                 fclose(f);
                 return -1;
             }
 
-            p->nbOfDevice = ++i;
+            if(addDeviceParkSortedByName(p, temp) == 0)
+                puts("Appareil ajouté avec succès");
+            else
+                puts("Ajout impossible (doublon ou erreur)");
         }
     }
     // fermeture du fichier ouvert en lecture

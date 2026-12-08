@@ -472,3 +472,16 @@ bool removeDeviceFromList(Park *park, const char name[])
 
     return true;
 }
+
+void freePark(Park *park)
+{
+    assert (park != NULL);
+
+    while(park->header != NULL)
+    {
+        Device *temp = park->header;
+        park->header = temp->suivant;
+        free(temp);
+    }
+    park->nbOfDevice = 0;
+}
