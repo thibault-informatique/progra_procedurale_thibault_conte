@@ -405,7 +405,6 @@ int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, De
     // sinon, il est trouvé et les adresses des équipements (le recherché et le précédent) est récupéré par l'appelant
     else 
         return 0;  
-
 }
 
 
@@ -432,29 +431,19 @@ bool removeDeviceFromList(Park *park, const char name[])
         return false;
     }
 
-    /***********************************************/
-    // détecter la position de l'élément à supprimer
-    /***********************************************/
+
+    // recherche élément et gestion des 3 cas restants
 
     Device *prev = NULL;
     Device *current = park->header;
 
-    // rechercher emplacement via l ordre alphabétique et strcmp
-    // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
-    while(current != NULL && strcmp(name, current->name) >0)
+    if(!findDeviceIntoList(park, name, &prev, &current))
     {
-        prev = current;
-        current = current->suivant;
-    }  
+        fprintf(stdout, "Equipement non trouvé\n");
+        return false;
+    }
 
     /*** cas 2 ***/
-    // élément introuvable
-    // si on a fait tout le tour de la liste ou si aucune correspondance
-    if (current == NULL || strcmp(name, current->name) != 0)
-        return false;
-
-
-    /*** cas 3 ***/
     // noeud à supprimer = tête de liste
    
     if(prev == NULL)
@@ -469,7 +458,7 @@ bool removeDeviceFromList(Park *park, const char name[])
     }
 
    
-    /*** cas 4 et 5***/
+    /*** cas 3 et 4***/
     // suppression milieu et fin de liste
     // identique car si fin de liste, current->suivant == NULL
 
