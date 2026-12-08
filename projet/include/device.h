@@ -125,15 +125,20 @@
     bool removeDevice(Park *park, const char name[]);
     
     /****************************
-    ******  CRUD  PARK TAB  *****
+    ******  CRUD  PARK LISTE  *****
     *****************************/
 
     void initParkList(Park *park);
 
     /*** PARK LISTE CHAINEE***/
     int addDeviceParkSortedByName(Park *park,Device newDevice);
-    int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
 
+    // si device trouvé => retourne 0 , -1 sinon
+    int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, Device **currentOut);
+    
+    bool updateDeviceFromList(Park *park, Device* device);
     bool removeDeviceFromList(Park *park, const char name[]);
+
+    int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
 
 #endif

@@ -371,6 +371,48 @@ int addDeviceParkSortedByName(Park *park,Device newDevice)
     return 0;
 }
 
+int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, Device **currentOut)
+{
+    assert(park != NULL && name != NULL && prevOut != NULL && currentOut != NULL);
+
+    // parc vide
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Parc vide: recherche impossible\n");
+        return -1;
+    }
+
+    /***********************************************/
+    // Chercher l'équipement et renvoyer son adresse
+    /***********************************************/
+
+    *prevOut = NULL;
+    *currentOut = park->header;
+
+    // rechercher emplacement via l ordre alphabétique et strcmp
+    // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
+    while(*currentOut != NULL && strcmp(name, (*currentOut)->name) >0)
+    {
+        *prevOut = *currentOut;
+        *currentOut = (*currentOut)->suivant;
+    }  
+
+    // élément introuvable
+    // si on a fait tout le tour de la liste ou si aucune correspondance
+    if (*currentOut == NULL || strcmp(name, (*currentOut)->name) != 0)
+        return -1;
+    // sinon, il est trouvé et les adresses des équipements (le recherché et le précédent) est récupéré par l'appelant
+    else 
+        return 0;  
+
+}
+
+
+bool updateDeviceFromList(Park *park, Device* device)
+{
+    
+}
 
 // 4 cas à gérer
 // - parc vide
