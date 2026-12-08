@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <assert.h>
 
 #include "../include/display.h"
 #include "../include/compat.h"
@@ -166,7 +167,7 @@ void displayChoosePartOfDeviceToUpdate()
 
 void displayDeviceType()
 {
-    printf(BOLD"Choisissez un type d'appareil :\n"RESET);
+    printf(BOLD"\nChoisissez un type d'appareil :\n"RESET);
     puts("- ROUTER      [1]");
     puts("- SWITCH      [2]");
     puts("- FIREWALL    [3]");
@@ -180,7 +181,7 @@ void displayDeviceType()
 
 void displayDeviceStatus()
 {
-    printf(BOLD"Choisissez un état/statut pour l'appareil:\n"RESET);
+    printf(BOLD"\nChoisissez un état/statut pour l'appareil:\n"RESET);
     puts("- ONLINE      [1]");
     puts("- OFFLINE     [2]");
     puts("- MAINTENANCE [3]");
@@ -351,20 +352,24 @@ void printHexaIpv4(const Ipv4 ip)
 
 void printDevice(const Device *device)
 {    
+    assert(device != NULL);
+
     printf("\nNom:     %s\n", device->name);
     printf("Type:    ");
     printDeviceType(device->type);
     printf("Adresse: ");
     printDecimalIpv4(device->ipAddress);
-    printf("Masque:  ");
+    printf("\nMasque:  ");
     printDecimalIpv4(device->subnet_mask);
-    printf("Statut:  ");
+    printf("\nStatut:  ");
     printDeviceStatus(device->status);
     putc('\n', stdout);
 }
 
 void printDeviceNameAndAddress(const Device *device)
 {
+    assert(device != NULL);
+
     printf("\nNom: %-50s| ", device->name);
     printf("IP: ");
     printDecimalIpv4(device->ipAddress);
@@ -375,6 +380,14 @@ void printDeviceNameAndAddress(const Device *device)
 
 void displayPark(Park *park)
 {
+    assert(park != NULL);
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
     for (int i = 0; i< park->nbOfDevice; i++)
     {
         printf(BOLD "Equipement n°%d\n" RESET, i + 1);
@@ -384,6 +397,14 @@ void displayPark(Park *park)
 
 void displayNameAndAddressFromPark(Park *park)
 {
+    assert(park != NULL);
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide");
+        return;
+    }
+
     for (int i = 0; i< park->nbOfDevice; i++)
     {
         printf(BOLD "Equipement n°%d\n" RESET, i + 1);

@@ -22,7 +22,7 @@ void getUserChoice(int minValue, int maxValue, int *number)
 
     while (!correctNumber)
     {
-        printf("   Votre choix: ");
+        printf("\nVotre choix: ");
         int nbRead = scanf("%d", number);
 
         if(nbRead == 1 && *number >= minValue && *number <= maxValue)
@@ -136,21 +136,16 @@ Return_code handleCreateDevice(Device *device)
 {
     assert (device != NULL);
 
-    int milestone = 1;
     Return_code result;
 
      // 1 choix nom
-    displayCreateDeviceMenu(milestone);
     result = handleCreateOrUpdateName(device);
 
     // si échoue on quitte la fonction et renvoie le return code à l'appelant
     if (result != SUCCESS)
         return result;
 
-    milestone++;
-
     // choix type appareil
-    displayCreateDeviceMenu(milestone);
     result = handleCreateOrUpdateType(device);
 
     if (result != SUCCESS)
@@ -162,10 +157,7 @@ Return_code handleCreateDevice(Device *device)
     if (result != SUCCESS)
         return result;
 
-    milestone++;
-
     // choix statut
-    displayCreateDeviceMenu(milestone);
     result = handleCreateOrUpdateStatus(device);
 
     return result;
@@ -291,6 +283,8 @@ void handleDeviceMenu(Park *park)
 
 void handleNetworkCalculMenu(Park *park)
 {
+    assert(park != NULL);
+
     bool deviceChoose = false;
     bool addressChoose = false;
 
@@ -514,6 +508,15 @@ void handleAddDevice(Park *park)
 
 void handleReadDevice(Park *park)
 {
+    assert(park != NULL);
+
+    // cas particulier parc vide
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
     int indexDevice;
     char device[DEVICE_NAME_LENGTH];
 
@@ -532,6 +535,16 @@ void handleReadDevice(Park *park)
 
 void handleUpdateDevice(Park *park)
 {
+
+    assert(park != NULL);
+
+    // cas particulier parc vide
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
     // declaration variables points 1 et 2
     char device[DEVICE_NAME_LENGTH];
     int indexDevice;
@@ -641,6 +654,15 @@ void handleUpdateDevice(Park *park)
 
 void handleRemoveDevice(Park *park)
 {
+    assert(park != NULL);
+
+    // cas particulier parc vide
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
     char deviceToBeRemoved[DEVICE_NAME_LENGTH];
 
     displayCrudMenu(DISPLAY_DELETE);
