@@ -71,6 +71,10 @@ int main(void)
 
     int tabInv[6] = {44,37,29,14,13,10};
 
+    printf("Déjà trié: %d passage(s)\n", triBulles(tab, 6));
+
+    printf("Inversé: %d passage(s)\n", triBulles(tabInv, 6));
+
     
     return 0;
 }
