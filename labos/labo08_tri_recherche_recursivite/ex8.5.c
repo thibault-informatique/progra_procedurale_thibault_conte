@@ -4,7 +4,6 @@
 #include <time.h>
 #include <windows.h>
 
-#define DEBUG 1
 // COMPARAISON TRI en ajoutant TRI PAR INSERTION
 
 void echanger(int *t, int i, int j)
