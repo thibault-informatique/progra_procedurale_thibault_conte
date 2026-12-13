@@ -12,14 +12,13 @@
 
     // TODO: fct calcul reseau + fct calcul prefixe "human readable" en /... 
 
-    // créer une struct permet une sécurité de type => vérif compilateur possible lors des calculs réseaux
+    // Pourquoi une structure Ipv4 et pourquoi unint32_t via <stdint.h> ?
+
+    // créer une struct permet de typer "adresse IPv4" et donc de comparer uniqument 
+    // des adresses IPv4 avec d'autres adresses IPv4 => vérifiable par compilateur (ex: calculs réseaux)
     // choix de valider les adresses par fct lors de la création/ modification des devices
 
-    // utilité d'avoir un champ adresse valide dans la struct Ipv4?  si récup adresses "sales" d'un inventaire 
-    // ou si machine découverte sur le réseau dont l'adresse n'a pu être vérifiée
-
-    // struct IPv4 en 32 bits imposés (uint32_t std)
-    // utilité : gateway, dns, broadcast,... (sans masque ou préfixe)
+    // uint32_t impose 32 bits pour stocker l'addresse IPv4 (portage)
     typedef struct 
     {
         uint32_t address; // IPv4 (32bits) unsigned int qui fait exactement 32 bits       
@@ -130,5 +129,18 @@
     int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
 
     void freePark(Park *park);
+
+    /****************************
+    *** SORT/ SEARCH DEVICE ****
+    *****************************/
+
+// Le tri par IP servira uniquement à faire une recherche (tri par sélection vu la cinquantaine d'équipements)
+// tri plus élaboré nécessaire si des centaines voir des milliers d'équipements à traiter
+// plutôt que de modifier toute la liste chainée
+// création d'un tab de pointeurs qui mémorisera temporairement la liste dans l'ordre de tri demandé
+// calculs dessus puis destruction lorsqu'on quitte le menu
+void orderDeviceByIp(const Park *park, Device* tab[], int n);
+
+Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn);
 
 #endif

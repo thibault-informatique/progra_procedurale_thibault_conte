@@ -33,7 +33,10 @@ bool userConfirmInput();
 Return_code setHexaIpv4Address(Ipv4 *newIp);
 Return_code setDecimalIpv4Address(Ipv4 *newIp);
 
-/***  NETWORK CALCULATION ***/
+
+/****************************
+**** NETWORK CALCULATION ****
+*****************************/
 
 Return_code getNetworkAddress(Ipv4 ip, Ipv4 mask, Ipv4 *networkAddress);
 
@@ -43,5 +46,7 @@ unsigned short getPrefix(Ipv4 mask);
 
 // récupérer les résultats des calculs réseaux dans une structure
 Return_code calculateNetwork(Ipv4 address, Ipv4 mask, NetworkCalcul *results);
+
+
 
 #endif

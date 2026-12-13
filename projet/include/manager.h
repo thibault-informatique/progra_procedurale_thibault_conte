@@ -35,6 +35,8 @@ Return_code handleCreateOrUpdateStatus(Device *device);
 /*** MENUS MANAGER ***/
 void handleDeviceMenu(Park *park);
 
+void handleSearchOrderMenu(Park *park);
+
 void handleNetworkCalculMenu(Park *park);
 
 int saveParkInCsv(const Park *p, const char *filePath);

@@ -272,7 +272,10 @@ Return_code setDecimalIpv4Address(Ipv4 *newIp)
     return SUCCESS;
 }
 
-/***  NETWORK CALCULATION ***/
+/****************************
+**** NETWORK CALCULATION ****
+*****************************/
+
 // obtenir l'adresse du réseau
 Return_code getNetworkAddress(Ipv4 ip, Ipv4 mask, Ipv4 *networkAddress)
 {

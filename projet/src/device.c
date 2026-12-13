@@ -10,6 +10,14 @@
 #include "../include/constants.h"
 
 /****************************
+******  ORDER NETWORK  ******
+*****************************/
+
+static void swap(Device *t[], int tabLength, int i, int j);
+static void selectionSortByIp(Device *t[], int n);
+
+
+/****************************
 ****** DEVICE SETTERS   *****
 *****************************/
 // nom - type - ADRESSE IP - MASQUE - STATUT
@@ -403,4 +411,107 @@ void freePark(Park *park)
         free(temp);
     }
     park->nbOfDevice = 0;
+}
+
+
+/****************************
+******  SORT DEVICE    ******
+*****************************/
+
+static void swap(Device *t[], int tabLength, int i, int j)
+{
+    assert(t != NULL && i >= 0 && i < tabLength && j >= 0 && j < tabLength);
+
+    Device *temp = t[i];
+    t[i] = t[j];
+    t[j] = temp;
+}
+
+// on prend un élément à G, dans tous ceux à sa D on cherche le plus petit(min)
+// si le min est plus petit que l'élément à G, on les échange
+// on parcoure tout le tableau ainsi
+static void selectionSortByIp(Device *t[], int n)
+{
+    assert(t != NULL && n > 0);
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int minIdx = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            // on recherche la plus petite IP en commençant à device i + 1 
+            if (t[j]->ipAddress.address < t[minIdx]->ipAddress.address) 
+            {
+                minIdx = j;
+            }
+        }
+
+        // si le min n'est pas tout à G, on permute; sinon, il est déjà à la bonne place
+        if(minIdx != i)
+        {
+            swap(t, n, i, minIdx); 
+        }
+    }
+}
+
+
+// tri par sélection pour ordonner par IP croissant
+// stockage dans tab de pointeurs device 
+void orderDeviceByIp(const Park *park, Device* tab[], int n)
+{
+    assert(park != NULL && tab != NULL && n >= 0 && park->nbOfDevice == n);
+
+    // cas parc vide
+    if (park->nbOfDevice == 0)
+    {
+        printf("Le parc est vide\n");
+        return;
+    }
+
+    Device *current = park->header;
+
+    // on copie les pointeurs des devices du parc dans le tableau
+    for (int i = 0; i < n; i++, current = current->suivant)
+        tab[i] = current;
+
+    // on trie les devices basés sur leur adresse ip
+    selectionSortByIp(tab,n);
+}
+
+// orderDeviceByIp obligatoire avant cette fonction (tab trié nécessaire)
+// recherche dichotomique depuis un tab de pointeurs device et pas via le parc!
+Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn)
+{
+    assert(tab != NULL && n >= 0);
+
+    // cas parc vide
+    if (n == 0)
+    {
+        printf("Le parc est vide\n");
+        return NULL;
+    }
+
+    int begin = 0;
+    int end = n - 1;
+
+    while (begin <= end)
+    {
+        int middle = begin + (end - begin) / 2;
+
+           // si bonne valeur, retourne Devce *
+        if (tab[middle]->ipAddress.address == IpIn.address)
+            return tab[middle];
+
+        // si plus petit, fin vaut milieu - 1
+        else if(IpIn.address < tab[middle]->ipAddress.address)        
+            end = middle - 1;
+
+        // si plus grand, début vaut milieu + 1
+        else
+            begin = middle + 1;
+    }
+
+    // si aucune valeur trouvée
+    return NULL;
 }
