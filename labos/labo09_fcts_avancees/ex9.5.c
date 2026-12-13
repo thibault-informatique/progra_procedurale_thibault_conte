@@ -4,7 +4,7 @@
 #include <windows.h>
 
 
-// qsort sur des entiers
+// QSORT sur des ENTIERS
 
 // utiliser le tri de la bibliothèque standard
 
@@ -53,7 +53,7 @@ void printTab(int tab[], int n)
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
-    
+
     int tab[5] = {3, 14, 9, 41, 27};
 
     printf("Tab avant modif\n");
