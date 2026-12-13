@@ -1,6 +1,10 @@
 # TODO 14/11/26
 
-4. Recherche, filtre, tri (consigne 3.2) : TYPE ET STATUT
+4. Recherche, filtre, tri (consigne 3.2) : TYPE ET STATUT => à débugger
+
+4b. Calculs réseau à finir
+
+5. Partie statistiques du menu
 
 
 - algorithmes récursifs => tri par sélection récursif || recherche dichotomique récursive
@@ -10,6 +14,8 @@
 7. Ecriture correcte du README.md : para par ex lors de l'éxecution du programme
 
 8. Vérifier makefile
+
+9. Passer paramètres en arguments lors de l'exécution du programme 
 
 0. Amélioration:
 - struct Device => membre name[] a intérêt à passer en char *name pour moins gaspiller de place
@@ -21,10 +27,6 @@
 - PascalCase pour les struct
 - file.c et file.h ?
 - annuler dernière action? | dernière suppression?
-
-
-
-Ensuite seulement : les calculs réseau (§3.3 — adresse réseau, broadcast, /préfixe — les TODO de device.h), puis recherche/tri (§3.2), stats (§3.6), et sauvegarde fichier (§3.5) en tout dernier.
 
 
 
