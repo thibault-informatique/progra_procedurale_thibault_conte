@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <assert.h>
 
@@ -281,6 +282,133 @@ void handleDeviceMenu(Park *park)
     }
 }
 
+void handleSortSearchMenu(Park *park)
+{
+    assert(park != NULL);
+
+    // cas parc vide
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
+    int userChoice = -1;
+    bool runningMenu = true;
+    bool isParkCopyInTab = false;
+
+    // creation d'un tableau temporaire au menu HandleSearchOrder pour gérer les tris et les affichages
+    int n = park->nbOfDevice;
+    int newTabLength = 0;
+
+    // Device **tab est un pointeurs sur un tableau de pointeurs Device
+    // Device * tab[n] pas possible car n pas connu à la compilation
+    Device **tab = malloc(n * sizeof(Device *));
+
+    if(tab == NULL)
+    {
+        fprintf(stderr, "Erreur allocation dans handleSortSearchMenu()\n");
+        return;
+    }
+
+    while(runningMenu)
+    {
+        displaySortSearchMenu();
+        getUserChoice(0,6,&userChoice);
+        cleanBuffer();              
+
+        switch(userChoice)
+        {
+            case 0:
+                runningMenu = false;
+                break;
+
+            case 1: // recherche par nom (la liste est déjà triée par nom)
+            {
+
+                char deviceName[DEVICE_NAME_LENGTH];
+
+                if(!getName(deviceName, DEVICE_NAME_LENGTH))
+                    break;
+
+                Device *prev = NULL;
+                Device *currentDevice = NULL;
+
+                if(findDeviceIntoList(park, deviceName, &prev, &currentDevice) == 0)
+                    printDevice(currentDevice);
+                else
+                    fprintf(stdout, "Equipement non trouvé\n");
+                break;
+            }
+
+            case 2: // recherche par IP : dichotomie sur tableau de pointeurs trié par IP
+            {
+                Ipv4 searchedIp = {0};
+
+                displaySetDecimalIpv4Address();
+                if(setDecimalIpv4Address(&searchedIp) != SUCCESS)
+                {
+                    fprintf(stdout, "Adresse IP invalide\n");
+                    break;
+                }              
+
+                sortDeviceByIp(park, tab, n);
+                isParkCopyInTab = true;
+
+                Device *found = dichotomicSearchByIp(tab, n, searchedIp);
+
+                if(found != NULL)
+                    printDevice(found);
+                else
+                    fprintf(stdout, "Aucun équipement avec cette adresse IP\n");
+                break;
+            }
+
+            case 3: // filtrer par type
+                Device_type searchType = setType();
+
+                searchDeviceByType(park, tab, n, searchType, &newTabLength);
+                isParkCopyInTab = true;
+                break;
+
+            case 4: // filtrer par statut
+                Device_status searchStatus = setStatus();
+                
+                searchDeviceByStatus(park, tab, n, searchStatus, &newTabLength);
+                isParkCopyInTab = true;
+                break;
+
+            case 5: // tri par IP : affichage via le tableau de pointeurs trié
+            {
+                sortDeviceByIp(park, tab, n);
+                puts("Equipements ordonnés par adresse IP croissante");
+                isParkCopyInTab = true;
+                break;
+            }
+
+            case 6: // afficher tableau temporaire du parc trié selon les cases précédents
+                if(isParkCopyInTab)
+                {
+                    int tempTabLength = n;
+
+                    if (newTabLength = 0)
+                        tempTabLength = newTabLength;
+
+                    for(int i = 0; i < tempTabLength; i++)
+                        printDevice(tab[i]);   
+                }     
+                else
+                    displayPark(park);        
+                break;
+
+            default :
+                fprintf(stderr, "Erreur switchcase handleSortSearchMenu()\n");
+        }
+    }
+
+    free(tab);
+}
+
 // TODO depuis une adresse
 void handleNetworkCalculMenu(Park *park)
 {
@@ -393,13 +521,14 @@ int saveParkInCsv(const Park *p, const char *filePath)
 }
 
 // Charge le parc depuis un fichier .csv
-// 0 si bon déroulement -1 si erreur
+// x appariels si bon déroulement/ -1 si erreur
 int loadParkFromCsv(Park *p, const char *filePath)
 {
     assert(p != NULL && filePath != NULL);
 
     char ligne[256] = {'\0'};
     int numLigne = 0; // numéro de ligne lue dans le .csv
+    int nbOfDevices = 0;
 
     // ouverture fichier
     FILE *f = fopen(filePath, "r");
@@ -467,10 +596,10 @@ int loadParkFromCsv(Park *p, const char *filePath)
                 return -1;
             }
 
-            if(addDeviceParkSortedByName(p, temp) == 0)
-                puts("Appareil ajouté avec succès");
+            if(addDeviceParkSortedByName(p, temp) != 0)
+                puts("Ajout impossible (doublon ou erreur) d'un appareil");
             else
-                puts("Ajout impossible (doublon ou erreur)");
+                nbOfDevices++;
         }
     }
     // fermeture du fichier ouvert en lecture
@@ -480,7 +609,7 @@ int loadParkFromCsv(Park *p, const char *filePath)
         return -1;
     }
     else 
-        return 0;
+        return nbOfDevices;
 }
 
 void handleAddDevice(Park *park)

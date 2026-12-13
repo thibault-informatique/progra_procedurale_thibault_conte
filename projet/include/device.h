@@ -133,13 +133,16 @@
     /****************************
     *** SORT/ SEARCH DEVICE ****
     *****************************/
+// Pour TRIER : plutôt que de modifier toute la liste chainée
+// -> création d'un tab de pointeurs qui mémorisera temporairement la liste dans l'ordre de tri demandé
+// calculs dessus puis destruction lorsqu'on quitte le menu
 
 // Le tri par IP servira uniquement à faire une recherche (tri par sélection vu la cinquantaine d'équipements)
 // tri plus élaboré nécessaire si des centaines voir des milliers d'équipements à traiter
-// plutôt que de modifier toute la liste chainée
-// création d'un tab de pointeurs qui mémorisera temporairement la liste dans l'ordre de tri demandé
-// calculs dessus puis destruction lorsqu'on quitte le menu
-void orderDeviceByIp(const Park *park, Device* tab[], int n);
+void sortDeviceByIp(const Park *park, Device* tab[], int n);
+
+void searchDeviceByType(const Park *park, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices);
+void searchDeviceByStatus(const Park *park, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices);
 
 Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn);
 

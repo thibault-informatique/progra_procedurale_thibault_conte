@@ -24,6 +24,8 @@ void displayDevicesMenu(void);
 
 void displayCrudMenu(Crud_display_choice crud);
 
+void displaySortSearchMenu(void);
+
 void displayNetworkCalculMenu(void);
 
 /***  AFFICHAGE DES SOUS MENUS ***/

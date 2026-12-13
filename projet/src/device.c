@@ -13,7 +13,7 @@
 ******  ORDER NETWORK  ******
 *****************************/
 
-static void swap(Device *t[], int tabLength, int i, int j);
+static void swapDevice(Device *t[], int tabLength, int i, int j);
 static void selectionSortByIp(Device *t[], int n);
 
 
@@ -418,7 +418,7 @@ void freePark(Park *park)
 ******  SORT DEVICE    ******
 *****************************/
 
-static void swap(Device *t[], int tabLength, int i, int j)
+static void swapDevice(Device *t[], int tabLength, int i, int j)
 {
     assert(t != NULL && i >= 0 && i < tabLength && j >= 0 && j < tabLength);
 
@@ -450,7 +450,7 @@ static void selectionSortByIp(Device *t[], int n)
         // si le min n'est pas tout à G, on permute; sinon, il est déjà à la bonne place
         if(minIdx != i)
         {
-            swap(t, n, i, minIdx); 
+            swapDevice(t, n, i, minIdx); 
         }
     }
 }
@@ -458,7 +458,7 @@ static void selectionSortByIp(Device *t[], int n)
 
 // tri par sélection pour ordonner par IP croissant
 // stockage dans tab de pointeurs device 
-void orderDeviceByIp(const Park *park, Device* tab[], int n)
+void sortDeviceByIp(const Park *park, Device* tab[], int n)
 {
     assert(park != NULL && tab != NULL && n >= 0 && park->nbOfDevice == n);
 
@@ -479,7 +479,56 @@ void orderDeviceByIp(const Park *park, Device* tab[], int n)
     selectionSortByIp(tab,n);
 }
 
-// orderDeviceByIp obligatoire avant cette fonction (tab trié nécessaire)
+
+void searchDeviceByType(const Park *park, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices)
+{
+    assert(park != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && park->nbOfDevice == tabLength);
+
+    // cas parc vide
+    if (park->nbOfDevice == 0)
+    {
+        printf("Le parc est vide\n");
+        return;
+    }
+
+    Device *current = park->header;
+    *nbOfCopiedDevices = 0;
+
+    // on copie les pointeurs des devices du parc dans le tableau s'ils ont le bon type
+    // le tableau où on copie est incrémenté seulement si un pointeur y est copié
+    for (int i = 0; i < tabLength; i++, current = current->suivant)
+        if(current->type == searchType)
+        {
+            tab[(*nbOfCopiedDevices)++] = current;
+        }
+}
+
+
+void searchDeviceByStatus(const Park *park, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices)
+{
+    assert(park != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && park->nbOfDevice == tabLength);
+
+    // cas parc vide
+    if (park->nbOfDevice == 0)
+    {
+        printf("Le parc est vide\n");
+        return;
+    }
+
+    Device *current = park->header;
+    *nbOfCopiedDevices = 0;
+
+    // on copie les pointeurs des devices du parc dans le tableau s'ils ont le bon statut
+    // le tableau où on copie est incrémenté seulement si un pointeur y est copié
+    for (int i = 0; i < tabLength; i++, current = current->suivant)
+        if(current->status == searchStatus)
+        {
+            tab[(*nbOfCopiedDevices)++] = current;
+        }
+}
+
+
+// sortDeviceByIp obligatoire avant cette fonction (tab trié nécessaire)
 // recherche dichotomique depuis un tab de pointeurs device et pas via le parc!
 Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn)
 {

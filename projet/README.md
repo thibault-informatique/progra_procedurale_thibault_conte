@@ -1,15 +1,9 @@
 # TODO 14/11/26
 
-1. gerer affichage parc réseau vide !
+4. Recherche, filtre, tri (consigne 3.2) : TYPE ET STATUT
 
-4. Recherche, filtre, tri (consigne 3.2)
 
-- recherche dichotomique par IP
-
-Recherche par nom (déjà fait via findDevice), par IP; filtres par type/état; tris (nom, IP, type). C'est là que tu pourras utiliser la transmission de fonctions en argument (critère d'évaluation) — ex. Device* findDeviceBy(Park*, bool (*predicate)(const Device*)).
-5. Plus tard (selon avancement du cours) — park dynamique (double ** mentionné dans ton TODO), 
-- persistance fichier (2 propositions: charger tout le parc et sauvegarder tout le parc en cours (RAM vers NVRAM))
-- algorithmes récursifs.
+- algorithmes récursifs => tri par sélection récursif || recherche dichotomique récursive
 
 6. Vérifier tous les TODO
 

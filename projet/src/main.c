@@ -65,7 +65,7 @@ int main (void)
                 handleDeviceMenu(&park);
                 break;
             case 2 : 
-                // recherche d'un élément
+                handleSortSearchMenu(&park);
                 break;
             case 3 :
                 handleNetworkCalculMenu(&park);
@@ -80,8 +80,9 @@ int main (void)
                     puts("\nEchec de la sauvegarde");
                 break;
             case 6 :
-                if(loadParkFromCsv(&park, PATH_CSV_FILE) == 0)
-                     puts("\nChargement réussi");
+                int nbOfLoadedDevices = loadParkFromCsv(&park, PATH_CSV_FILE);
+                if( nbOfLoadedDevices > -1)
+                    printf("Chargement réussi de %d appareil(s)\n", nbOfLoadedDevices);
                 else
                     puts("\nEchec du chargement");
                 break;
