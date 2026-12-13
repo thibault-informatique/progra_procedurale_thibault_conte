@@ -4,6 +4,8 @@
 
 4. Recherche, filtre, tri (consigne 3.2)
 
+- recherche dichotomique par IP
+
 Recherche par nom (déjà fait via findDevice), par IP; filtres par type/état; tris (nom, IP, type). C'est là que tu pourras utiliser la transmission de fonctions en argument (critère d'évaluation) — ex. Device* findDeviceBy(Park*, bool (*predicate)(const Device*)).
 5. Plus tard (selon avancement du cours) — park dynamique (double ** mentionné dans ton TODO), 
 - persistance fichier (2 propositions: charger tout le parc et sauvegarder tout le parc en cours (RAM vers NVRAM))
@@ -11,9 +13,20 @@ Recherche par nom (déjà fait via findDevice), par IP; filtres par type/état; 
 
 6. Vérifier tous les TODO
 
+7. Ecriture correcte du README.md : para par ex lors de l'éxecution du programme
+
+8. Vérifier makefile
+
 0. Amélioration:
+- struct Device => membre name[] a intérêt à passer en char *name pour moins gaspiller de place
 - const char * pour afficher/print IPv4 en décimal afin de formater la taille?
 - option réinit le parc
+- main allégé: switchcase dans fct handle(int choice)
+- Sauver ou charger 1 ou plusieurs fichiers
+- IPv6
+- PascalCase pour les struct
+- file.c et file.h ?
+- annuler dernière action? | dernière suppression?
 
 
 

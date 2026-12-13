@@ -25,9 +25,10 @@ int main (void)
 
     // DECLARATION
 
-    bool runningProg = true;
+    bool runProg = true;
     int userChoice = -1;
 
+    // allocation statique car header d'une liste chainée qui sera constituée de Device crée par des allocations dynamiques
     Park park;
 
     initParkList(&park);
@@ -57,7 +58,7 @@ int main (void)
         switch(userChoice)
         {
             case 0 : 
-                runningProg = false;
+                runProg = false;
                 displayEndMessage();               
                 break;
             case 1 :                
@@ -99,7 +100,7 @@ int main (void)
                 fprintf(stderr, "Erreur dans le choix du Menu principal\n");
         }
 
-    } while (runningProg);   
+    } while (runProg);   
     
     return EXIT_SUCCESS;
 }
