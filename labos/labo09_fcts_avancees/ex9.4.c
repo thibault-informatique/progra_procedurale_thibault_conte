@@ -20,7 +20,7 @@ int estPositif(int n)
     return n >= 0; 
 }
 
-// récupérer du ppt algorithmie
+// récupéré du ppt algorithmie
 int estPremier(int n) 
 {
     if (n < 2) return 0;

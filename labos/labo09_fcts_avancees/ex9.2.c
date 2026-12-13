@@ -26,7 +26,7 @@ double multiplication (double a, double b)
 
 double division (double a, double b)
 {
-    if(b ==0)
+    if(b == 0)
     {
         fprintf(stderr, "Division par 0 impossible");
         exit(EXIT_FAILURE);
