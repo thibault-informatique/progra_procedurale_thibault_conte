@@ -21,25 +21,9 @@ run: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) 
 
-#Compilation des fichiers sources en fichiers objets
-# factorisable via 
-# build/%.o: src/%.c
-#	$(CC) $(CFLAGS) $(INC) -c $< -o $@
-
-build/main.o: src/main.c
-	$(CC) $(CFLAGS) $(INC) -c src/main.c -o build/main.o
-
-build/device.o: src/device.c
-	$(CC) $(CFLAGS) $(INC) -c src/device.c -o build/device.o
-
-build/display.o: src/display.c
-	$(CC) $(CFLAGS) $(INC) -c src/display.c -o build/display.o
-
-build/manager.o: src/manager.c
-	$(CC) $(CFLAGS) $(INC) -c src/manager.c -o build/manager.o
-	
-build/network.o: src/network.c
-	$(CC) $(CFLAGS) $(INC) -c src/network.c -o build/network.o
+#Compilation des fichiers sources en fichiers objets (factorisé)
+build/%.o : src/%.C
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@ 
 
 -include $(wildcard build/*.d)
 # include équivalent pour Makefile du #include <> en C | le '-': ignore silencieusement si le fichier n'existe pas (premier passage)
