@@ -134,40 +134,40 @@ Device_status setStatus()
 
 /*** HANDLERS CREATE - UPDATE ***/
 
-Return_code handleCreateDevice(Device *device)
+Return_code handleCreateDevice(Device *DevicePtr)
 {
-    assert (device != NULL);
+    assert (DevicePtr != NULL);
 
     Return_code result;
 
      // 1 choix nom
-    result = handleCreateOrUpdateName(device);
+    result = handleCreateOrUpdateName(DevicePtr);
 
     // si échoue on quitte la fonction et renvoie le return code à l'appelant
     if (result != SUCCESS)
         return result;
 
     // choix type appareil
-    result = handleCreateOrUpdateType(device);
+    result = handleCreateOrUpdateType(DevicePtr);
 
     if (result != SUCCESS)
         return result;
 
     // choix adresse appareil et masque
-    result = handleCreateOrUpdateAddressAndMask(device);
+    result = handleCreateOrUpdateAddressAndMask(DevicePtr);
    
     if (result != SUCCESS)
         return result;
 
     // choix statut
-    result = handleCreateOrUpdateStatus(device);
+    result = handleCreateOrUpdateStatus(DevicePtr);
 
     return result;
 }
 
-Return_code handleCreateOrUpdateName(Device *device)
+Return_code handleCreateOrUpdateName(Device *DevicePtr)
 {
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
     
     char newName[DEVICE_NAME_LENGTH];
 
@@ -175,7 +175,7 @@ Return_code handleCreateOrUpdateName(Device *device)
         return ERR_STR_LENGTH;
 
 
-    Return_code result = setDeviceName(device, newName);
+    Return_code result = setDeviceName(DevicePtr, newName);
 
     switch(result)
     {
@@ -193,61 +193,61 @@ Return_code handleCreateOrUpdateName(Device *device)
 }
 
 // return_code peu utile mais pour respecter le même style
-Return_code handleCreateOrUpdateType(Device *device)
+Return_code handleCreateOrUpdateType(Device *DevicePtr)
 {
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
 
-    setDeviceType(device, setType());
+    setDeviceType(DevicePtr, setType());
 
     return SUCCESS;
 }
 
-Return_code handleCreateOrUpdateAddressAndMask(Device *device)
+Return_code handleCreateOrUpdateAddressAndMask(Device *DevicePtr)
 {
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
 
-    Ipv4 newAddress = {0};
-    Ipv4 newMask    = {0};
+    Ipv4 NewAddress = {0};
+    Ipv4 NewMask    = {0};
 
     displaySetDecimalIpv4Address();
 
     // saisie de la nouvelle adresse IP
     fprintf(stdout, "- pour l'appareil:\n");
-    Return_code result = setDecimalIpv4Address(&newAddress);
+    Return_code result = setDecimalIpv4Address(&NewAddress);
 
     // saisie du nouveau masque si l'info précédente est correcte
     if(result == SUCCESS)
     {
         fprintf(stdout, "\n- le masque de sous-réseau:\n");
-        result = setDecimalIpv4Address(&newMask);
+        result = setDecimalIpv4Address(&NewMask);
     }
 
     // idem pour attribuer l'adresse et le masque : seulement si les 2 attributions précédentes = succès
     if(result == SUCCESS)
-        result = setDeviceIpAddressAndMask(device, newAddress, newMask);
+        result = setDeviceIpAddressAndMask(DevicePtr, NewAddress, NewMask);
 
     return result;
 }
 
 // return_code peu utile mais pour respecter le même style
-Return_code handleCreateOrUpdateStatus(Device *device)
+Return_code handleCreateOrUpdateStatus(Device *DevicePtr)
 {
-    assert(device != NULL);   
+    assert(DevicePtr != NULL);   
 
-    setDeviceStatus(device, setStatus());
+    setDeviceStatus(DevicePtr, setStatus());
 
     return SUCCESS;
 }
 
 /*** MENUS MANAGER ***/
 
-void handleDeviceMenu(Park *park)
+void handleDeviceMenu(Park *ParkPtr)
 {
     int userChoice = -1;
     bool runningMenu = true;
     while(runningMenu)
     {
-        displayDevicesMenu(park);
+        displayDevicesMenu(ParkPtr);
         getUserChoice(0,5,&userChoice);
         cleanBuffer();
 
@@ -258,23 +258,23 @@ void handleDeviceMenu(Park *park)
                 break;
                 
             case 1: 
-                handleAddDevice(park);
+                handleAddDevice(ParkPtr);
                 break;
                 
             case 2: 
-                handleReadDevice(park);
+                handleReadDevice(ParkPtr);
                 break;
                 
             case 3: 
-                handleUpdateDevice(park);
+                handleUpdateDevice(ParkPtr);
                 break;
                 
             case 4: 
-                handleRemoveDevice(park);
+                handleRemoveDevice(ParkPtr);
                 break;
             
             case 5:
-                displayPark(park);
+                displayPark(ParkPtr);
                 break;
             
             default :
@@ -283,14 +283,14 @@ void handleDeviceMenu(Park *park)
     }
 }
 
-void handleSortSearchMenu(Park *park)
+void handleSortSearchMenu(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     // cas parc vide : on affiche le menu (en-tête cyan + "Le parc est vide") puis on quitte
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
-        displaySortSearchMenu(park);
+        displaySortSearchMenu(ParkPtr);
         return;
     }
 
@@ -299,7 +299,7 @@ void handleSortSearchMenu(Park *park)
     bool isParkCopyInTab = false;
 
     // creation d'un tableau temporaire au menu HandleSearchOrder pour gérer les tris et les affichages
-    int n = park->nbOfDevice;
+    int n = ParkPtr->nbOfDevice;
     int newTabLength = n;
 
     // Device **tab est un pointeurs sur un tableau de pointeurs Device
@@ -314,7 +314,7 @@ void handleSortSearchMenu(Park *park)
 
     while(runningMenu)
     {
-        displaySortSearchMenu(park);
+        displaySortSearchMenu(ParkPtr);
         getUserChoice(0,6,&userChoice);
         cleanBuffer();              
 
@@ -332,11 +332,11 @@ void handleSortSearchMenu(Park *park)
                 if(!getName(deviceName, DEVICE_NAME_LENGTH))
                     break;
 
-                Device *prev = NULL;
-                Device *currentDevice = NULL;
+                Device *Prev = NULL;
+                Device *CurrentDevice = NULL;
 
-                if(findDeviceIntoList(park, deviceName, &prev, &currentDevice) == 0)
-                    printDevice(currentDevice);
+                if(findDeviceIntoList(ParkPtr, deviceName, &Prev, &CurrentDevice) == 0)
+                    printDevice(CurrentDevice);
                 else
                     fprintf(stdout, "Equipement non trouvé\n");
                 break;
@@ -344,23 +344,23 @@ void handleSortSearchMenu(Park *park)
 
             case 2: // recherche par IP : dichotomie sur tableau de pointeurs trié par IP
             {
-                Ipv4 searchedIp = {0};
+                Ipv4 SearchedIp = {0};
 
                 displaySetDecimalIpv4Address();
-                if(setDecimalIpv4Address(&searchedIp) != SUCCESS)
+                if(setDecimalIpv4Address(&SearchedIp) != SUCCESS)
                 {
                     fprintf(stdout, "Adresse IP invalide\n");
                     break;
                 }              
 
-                sortDeviceByIp(park, tab, n);
+                sortDeviceByIp(ParkPtr, tab, n);
                 newTabLength = n;
                 isParkCopyInTab = true;
 
-                Device *found = dichotomicSearchByIp(tab, n, searchedIp);
+                Device *Found = dichotomicSearchByIp(tab, n, SearchedIp);
 
-                if(found != NULL)
-                    printDevice(found);
+                if(Found != NULL)
+                    printDevice(Found);
                 else
                     fprintf(stdout, "Aucun équipement avec cette adresse IP\n");
                 break;
@@ -369,20 +369,20 @@ void handleSortSearchMenu(Park *park)
             case 3: // filtrer par type
                 Device_type searchType = setType();
 
-                searchDeviceByType(park, tab, n, searchType, &newTabLength);
+                searchDeviceByType(ParkPtr, tab, n, searchType, &newTabLength);
                 isParkCopyInTab = true;
                 break;
 
             case 4: // filtrer par statut
                 Device_status searchStatus = setStatus();
                 
-                searchDeviceByStatus(park, tab, n, searchStatus, &newTabLength);
+                searchDeviceByStatus(ParkPtr, tab, n, searchStatus, &newTabLength);
                 isParkCopyInTab = true;
                 break;
 
             case 5: // tri par IP : affichage via le tableau de pointeurs trié
             {
-                sortDeviceByIp(park, tab, n);
+                sortDeviceByIp(ParkPtr, tab, n);
                 newTabLength = n;
                 puts("Equipements ordonnés par adresse IP croissante");
                 isParkCopyInTab = true;
@@ -399,7 +399,7 @@ void handleSortSearchMenu(Park *park)
                         printDevice(tab[i]);   
                 }     
                 else
-                    displayPark(park);        
+                    displayPark(ParkPtr);        
                 break;
 
             default :
@@ -410,21 +410,21 @@ void handleSortSearchMenu(Park *park)
     free(tab);
 }
 
-void handleSavePark(const Park *park)
+void handleSavePark(const Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
-    if(saveParkInCsv(park, PATH_CSV_FILE) == 0)
+    if(saveParkInCsv(ParkPtr, PATH_CSV_FILE) == 0)
         puts("\nSauvegarde du parc réussie");
     else
         puts("\nEchec de la sauvegarde");
 }
 
-void handleLoadPark(Park *park)
+void handleLoadPark(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
-    int nbOfLoadedDevices = loadParkFromCsv(park, PATH_CSV_FILE);
+    int nbOfLoadedDevices = loadParkFromCsv(ParkPtr, PATH_CSV_FILE);
 
     if(nbOfLoadedDevices > -1)
         printf("Chargement réussi de %d appareil(s)\n", nbOfLoadedDevices);
@@ -433,9 +433,9 @@ void handleLoadPark(Park *park)
 }
 
 // TODO depuis une adresse
-void handleNetworkCalculMenu(Park *park)
+void handleNetworkCalculMenu(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     bool deviceChoose = false;
     bool addressChoose = false;
@@ -445,7 +445,7 @@ void handleNetworkCalculMenu(Park *park)
     int userChoice = -1;
     int deviceIndexInPark = -2;
 
-    displayNetworkCalculMenu(park);
+    displayNetworkCalculMenu(ParkPtr);
 
     getUserChoice(1,2,&userChoice);
     cleanBuffer();
@@ -474,16 +474,16 @@ void handleNetworkCalculMenu(Park *park)
                         break;
                     }
 
-                    Device *prev = NULL, *current = NULL;
-                    // trouver le device dans le parc
-                    if((deviceIndexInPark = findDeviceIntoList(park, deviceName, &prev, &current)) < 0)
+                    Device *Prev = NULL, *Current = NULL;
+                    // trouver le DevicePtr dans le parc
+                    if((deviceIndexInPark = findDeviceIntoList(ParkPtr, deviceName, &Prev, &Current)) < 0)
                         deviceChoose = false;
                     else
-                        // handleCalcul (Ipv4 address)
+                        // handleCalcul (Ipv4 Address)
                         printf("Calcul prévu :-)\n");
                     break;
                 case 2: 
-                    displayNameAndAddressFromPark(park);
+                    displayNameAndAddressFromPark(ParkPtr);
                     break;
                 default :
                     fprintf(stderr, "Erreur switchcase ds handleNewtorkCalculMenu()\n");
@@ -499,15 +499,15 @@ void handleNetworkCalculMenu(Park *park)
 }
 
 
-void handleAddDevice(Park *park)
+void handleAddDevice(Park *ParkPtr)
 {
-    assert (park != NULL);
+    assert (ParkPtr != NULL);
 
-    Device temp = {0};
+    Device Temp = {0};
     Return_code result;
 
     /*** A création de l'appareil ***/
-    result = handleCreateDevice(&temp);
+    result = handleCreateDevice(&Temp);
 
     if (result != SUCCESS)
     {
@@ -517,22 +517,22 @@ void handleAddDevice(Park *park)
     }
 
 #if DEBUG
-    printDevice(&temp);
+    printDevice(&Temp);
 #endif
 
     /*** Ajout au parc ***/
-    if((result = addDeviceParkSortedByName(park, temp)) == ERR_PARK_FULL)
+    if((result = addDeviceParkSortedByName(ParkPtr, Temp)) == ERR_PARK_FULL)
         fprintf(stdout, "\nAjout impossible : parc plein\n");
     else if(result == SUCCESS)
         fprintf(stdout, "\nAppareil ajouté avec succès!\n");
 }
 
-void handleReadDevice(Park *park)
+void handleReadDevice(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     // cas particulier parc vide
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
@@ -545,23 +545,23 @@ void handleReadDevice(Park *park)
     if(!getName(deviceName, DEVICE_NAME_LENGTH))
         return;  
 
-    Device *prev = NULL;
-    Device *currentDevice = NULL;
+    Device *Prev = NULL;
+    Device *CurrentDevice = NULL;
 
-    if(!findDeviceIntoList(park, deviceName, &prev, &currentDevice))
+    if(!findDeviceIntoList(ParkPtr, deviceName, &Prev, &CurrentDevice))
         fprintf(stdout,"Equipement non trouvé\n");
     else
-        printDevice(currentDevice);
+        printDevice(CurrentDevice);
         
 }
 
-void handleUpdateDevice(Park *park)
+void handleUpdateDevice(Park *ParkPtr)
 {
 
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     // cas particulier parc vide
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
@@ -584,10 +584,10 @@ void handleUpdateDevice(Park *park)
         return;
     }
 
-    Device *prev = NULL;
-    Device *currentDevice = park->header;
+    Device *Prev = NULL;
+    Device *CurrentDevice = ParkPtr->header;
 
-    if((indexDevice = findDeviceIntoList(park, deviceName, &prev, &currentDevice)) == -1)
+    if((indexDevice = findDeviceIntoList(ParkPtr, deviceName, &Prev, &CurrentDevice)) == -1)
     {
         fprintf(stdout,"Equipement non trouvé\n");
         return;
@@ -595,7 +595,7 @@ void handleUpdateDevice(Park *park)
 
 
 #if DEBUG
-        printDevice(currentDevice);
+        printDevice(CurrentDevice);
 #endif
         
 
@@ -623,7 +623,7 @@ void handleUpdateDevice(Park *park)
 
                 do
                 {
-                   if((result = handleCreateOrUpdateName(currentDevice)) != SUCCESS)
+                   if((result = handleCreateOrUpdateName(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -636,7 +636,7 @@ void handleUpdateDevice(Park *park)
             case 2: 
                 do
                 {
-                   if((result = handleCreateOrUpdateType(currentDevice)) != SUCCESS)
+                   if((result = handleCreateOrUpdateType(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -649,7 +649,7 @@ void handleUpdateDevice(Park *park)
             case 3: 
                 do
                 {
-                   if((result = handleCreateOrUpdateAddressAndMask(currentDevice)) != SUCCESS)
+                   if((result = handleCreateOrUpdateAddressAndMask(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -662,7 +662,7 @@ void handleUpdateDevice(Park *park)
             case 4:
                  do
                 {
-                   if((result = handleCreateOrUpdateStatus(currentDevice)) != SUCCESS)
+                   if((result = handleCreateOrUpdateStatus(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
                         printTryAgainChoice();
@@ -678,12 +678,12 @@ void handleUpdateDevice(Park *park)
     }    
 }
 
-void handleRemoveDevice(Park *park)
+void handleRemoveDevice(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     // cas particulier parc vide
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
@@ -699,7 +699,7 @@ void handleRemoveDevice(Park *park)
         return;
     }
 
-    if(removeDeviceFromList(park, deviceToBeRemoved))
+    if(removeDeviceFromList(ParkPtr, deviceToBeRemoved))
         fprintf(stdout, "\nEquipement : %s retiré avec succès!\n", deviceToBeRemoved);
     else
         fprintf(stdout, "\nEquipement non trouvé\n");

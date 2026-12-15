@@ -90,13 +90,13 @@ void displayMainPage(void)
     */
 }
 
-void displayDevicesMenu(const Park *park)
+void displayDevicesMenu(const Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     puts(CYAN BOLD "\n\t\t Gestion des appareils réseaux\n" RESET);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
         puts("Le parc est vide\n");
 
     puts("   1) Ajouter un équipement    \t 2) Afficher un équipement");
@@ -127,13 +127,13 @@ void displayCrudMenu(Crud_display_choice crud)
      
 }
 
-void displaySortSearchMenu(const Park *park)
+void displaySortSearchMenu(const Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     puts(CYAN BOLD "\n\t\t Recherche / Tri / Filtre\n" RESET);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
@@ -147,13 +147,13 @@ void displaySortSearchMenu(const Park *park)
 
 
 
-void displayNetworkCalculMenu(const Park *park)
+void displayNetworkCalculMenu(const Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     puts(CYAN BOLD "\n\t\t Calculs réseaux\n" RESET);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
         puts("Le parc est vide\n");
 
     puts("   1) Depuis un équipement ");
@@ -318,7 +318,7 @@ static void printDeviceStatus(Device_status status)
 void displaySetHexaIpv4Address()
 {
     printf("\nEncodez une adresse IPv4 en hexadécimal (ex: C0A80101):\n");
-    printf("Les 0 de poids fort peuvent être omis (ex: FF pour O0...FF): ");
+    printf("Les 0 de poids fort peuvent être omis (ex: FF pour O0...fF): ");
 }
 
 void displaySetDecimalIpv4Address()
@@ -362,148 +362,148 @@ void printAskConfirmation()
 // conversion ipv4 32 bits ou Hexxa en base 10, human readable
 // A revoir les conditions binaires
 // >> fait descendre les bits de gauche vers la D
-// & 0xFF (mask) ne garde que les 8 derniers bits (sécurité si il y avait malgré tout des bits de poids forts parasites suppl)
-void printDecimalIpv4(const Ipv4 ip)
+// & 0xFF (Mask) ne garde que les 8 derniers bits (sécurité si il y avait malgré tout des bits de poids forts parasites suppl)
+void printDecimalIpv4(const Ipv4 Ip)
 {
     printf("%u.%u.%u.%u", 
-          (ip.address >> 24) & 0xFFu,
-          (ip.address >> 16) & 0xFFu,
-          (ip.address >> 8)  & 0xFFu,
-           ip.address        & 0xFFu);
+          (Ip.address >> 24) & 0xFFu,
+          (Ip.address >> 16) & 0xFFu,
+          (Ip.address >> 8)  & 0xFFu,
+           Ip.address        & 0xFFu);
 }
 
-void printHexaIpv4(const Ipv4 ip)
+void printHexaIpv4(const Ipv4 Ip)
 {
     printf("%02X.%02X.%02X.%02X",
-          (ip.address >> 24) & 0xFFu,
-          (ip.address >> 16) & 0xFFu,
-          (ip.address >> 8)  & 0xFFu,
-           ip.address        & 0xFFu);
+          (Ip.address >> 24) & 0xFFu,
+          (Ip.address >> 16) & 0xFFu,
+          (Ip.address >> 8)  & 0xFFu,
+           Ip.address        & 0xFFu);
 
     // variante
-    // printf("%#x", ip.address);
+    // printf("%#x", Ip.address);
 }
 
-void printDevice(const Device *device)
+void printDevice(const Device *DevicePtr)
 {    
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
 
-    printf("\nNom:     %s\n", device->name);
+    printf("\nNom:     %s\n", DevicePtr->name);
     printf("Type:    ");
-    printDeviceType(device->type);
+    printDeviceType(DevicePtr->type);
     printf("Adresse: ");
-    printDecimalIpv4(device->ipAddress);
+    printDecimalIpv4(DevicePtr->ipAddress);
     printf("\nMasque:  ");
-    printDecimalIpv4(device->subnet_mask);
+    printDecimalIpv4(DevicePtr->subnet_mask);
     printf("\nStatut:  ");
-    printDeviceStatus(device->status);
+    printDeviceStatus(DevicePtr->status);
     putc('\n', stdout);
 }
 
-void printDeviceNameAndAddress(const Device *device)
+void printDeviceNameAndAddress(const Device *DevicePtr)
 {
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
 
-    printf("\nNom: %-50s| ", device->name);
+    printf("\nNom: %-50s| ", DevicePtr->name);
     printf("IP: ");
-    printDecimalIpv4(device->ipAddress);
+    printDecimalIpv4(DevicePtr->ipAddress);
     printf(" | Masque:  ");
-    printDecimalIpv4(device->subnet_mask);
+    printDecimalIpv4(DevicePtr->subnet_mask);
     putc('\n', stdout);
 }
 
-void displayPark(Park *park)
+void displayPark(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
     }
 
     int nb = 1;
-    for(const Device *temp = park->header; temp != NULL; temp = temp->suivant)
+    for(const Device *Temp = ParkPtr->header; Temp != NULL; Temp = Temp->suivant)
     {
         printf(BOLD "Equipement n°%d\n" RESET, nb++);
-        printDevice(temp);
+        printDevice(Temp);
     }
 }
 
-void displayNameAndAddressFromPark(Park *park)
+void displayNameAndAddressFromPark(Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide");
         return;
     }
 
     int nb = 1;
-    for(const Device *temp = park->header; temp != NULL; temp = temp->suivant)
+    for(const Device *Temp = ParkPtr->header; Temp != NULL; Temp = Temp->suivant)
     {
         printf(BOLD "Equipement n°%d\n" RESET, nb++);
-        printDeviceNameAndAddress(temp);
+        printDeviceNameAndAddress(Temp);
     }
 }
 
-void displayStat(const Park *park)
+void displayStat(const Park *ParkPtr)
 {
-    assert(park != NULL);
+    assert(ParkPtr != NULL);
 
     puts(CYAN BOLD "\n\t\t Statistiques du parc\n" RESET);
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Le parc est vide\n");
         return;
     }
 
-    // calculs délégués à park.c
-    ParkStats stats;
-    computeParkStats(park, &stats);
+    // calculs délégués à ParkPtr.c
+    ParkStats Stats;
+    computeParkStats(ParkPtr, &Stats);
 
-    SubnetStat *subs = malloc(park->nbOfDevice * sizeof(*subs));
-    if(subs == NULL)
+    SubnetStat *Subs = malloc(ParkPtr->nbOfDevice * sizeof(*Subs));
+    if(Subs == NULL)
     {
         fprintf(stderr, "Erreur allocation dans displayStat()\n");
         return;
     }
-    int nbSubnets = collectSubnetStats(park, subs);
+    int nbSubnets = collectSubnetStats(ParkPtr, Subs);
 
     // 1) nombre total d'équipements
-    printf("\nNombre total d'équipements : %d\n", stats.totalDevices);
+    printf("\nNombre total d'équipements : %d\n", Stats.totalDevices);
 
     // 2) répartition par type
     puts("\n--- Répartition par type ---");
     for(int t = ROUTER; t <= UNKNOWN; t++)
     {
-        if(stats.byType[t] == 0)
+        if(Stats.byType[t] == 0)
             continue; // seuls les types présents sont affichés
 
         char label[20];
         getDeviceTypeFromEnumToString((Device_type)t, label);
-        printf("  %-14s : %d\n", label, stats.byType[t]);
+        printf("  %-14s : %d\n", label, Stats.byType[t]);
     }
 
     // 3) actifs / inactifs
-    int active   = stats.byStatus[STATUS_ONLINE];
-    int inactive = stats.totalDevices - active;
+    int active   = Stats.byStatus[STATUS_ONLINE];
+    int inactive = Stats.totalDevices - active;
 
     puts("\n--- Statut (actifs / inactifs) ---");
     for(int s = STATUS_ONLINE; s <= STATUS_UNKNOWN; s++)
     {
-        if(stats.byStatus[s] == 0)
+        if(Stats.byStatus[s] == 0)
             continue;
 
         char label[30];
         getDeviceStatusFromEnumToString((Device_status)s, label);
-        printf("  %-12s : %d\n", label, stats.byStatus[s]);
+        printf("  %-12s : %d\n", label, Stats.byStatus[s]);
     }
     printf("  Actifs (ONLINE)   : %d\n", active);
     printf("  Inactifs (autres) : %d\n", inactive);
-    printf("  Taux de disponibilité : %.1f %%\n", 100.0 * active / stats.totalDevices);
+    printf("  Taux de disponibilité : %.1f %%\n", 100.0 * active / Stats.totalDevices);
 
     // 4) répartition par sous-réseau
     puts("\n--- Répartition par sous-réseau ---");
@@ -511,9 +511,9 @@ void displayStat(const Park *park)
     for(int i = 0; i < nbSubnets; i++)
     {
         printf("  ");
-        printDecimalIpv4(subs[i].networkAddress);
-        printf("/%u : %d équipement(s)\n", getPrefix(subs[i].mask), subs[i].nbDevices);
+        printDecimalIpv4(Subs[i].networkAddress);
+        printf("/%u : %d équipement(s)\n", getPrefix(Subs[i].mask), Subs[i].nbDevices);
     }
 
-    free(subs);
+    free(Subs);
 }

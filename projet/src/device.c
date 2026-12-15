@@ -14,80 +14,80 @@
 *****************************/
 // nom - type - ADRESSE IP - MASQUE - STATUT
 
-Return_code setDeviceName(Device *device, const char newName[])
+Return_code setDeviceName(Device *DevicePtr, const char newName[])
 {
-    assert (device != NULL && newName != NULL);
+    assert (DevicePtr != NULL && newName != NULL);
 
-    if(strlen(newName) >= sizeof(device->name))
+    if(strlen(newName) >= sizeof(DevicePtr->name))
         return ERR_STR_LENGTH;
 
-    strcpy(device->name, newName);
+    strcpy(DevicePtr->name, newName);
     return SUCCESS;
 }
 
-void setDeviceType(Device *device, Device_type newType)
+void setDeviceType(Device *DevicePtr, Device_type newType)
 {
-    assert (device != NULL);
+    assert (DevicePtr != NULL);
 
-    device->type = newType;
+    DevicePtr->type = newType;
 }
 
 
-Return_code setDeviceIpAddressAndMask(Device *device, Ipv4 address, Ipv4 mask)
+Return_code setDeviceIpAddressAndMask(Device *DevicePtr, Ipv4 Address, Ipv4 Mask)
 {
-    assert (device != NULL);
+    assert (DevicePtr != NULL);
 
     // Vérifications
 
     // 1) masque contigu (tous les bits à 1 à G) 
-    if(!isValidMask(mask))
+    if(!isValidMask(Mask))
         return ERR_INVALID_MASK;
 
     // 3) IP locale : ni publique, ni adresse du réseau ni broadcast
-    Return_code result = checkLocalAddress(address, mask);
+    Return_code result = checkLocalAddress(Address, Mask);
 
     if(result == SUCCESS)
     {
-        device->ipAddress = address;
-        device->subnet_mask = mask;
+        DevicePtr->ipAddress = Address;
+        DevicePtr->subnet_mask = Mask;
     }
     // Retour du return code (SUCCESS ou ERR détaillée)
     return result;
 
 }
 
-void setDeviceStatus(Device *device, Device_status newStatus)
+void setDeviceStatus(Device *DevicePtr, Device_status newStatus)
 {
-    assert(device != NULL);
+    assert(DevicePtr != NULL);
 
-    device->status = newStatus;
+    DevicePtr->status = newStatus;
 }
 
 
-Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4 ip, Ipv4 mask, Device_status status)
+Return_code initDevice(Device *DevicePtr, const char name[], Device_type type, Ipv4 Ip, Ipv4 Mask, Device_status status)
 {
     // gestion erreurs dev
-    assert (device != NULL && name != NULL);
+    assert (DevicePtr != NULL && name != NULL);
     
     // gestion erreurs user
     // - nom trop long
-    // - addresse ip / masque non valide
-    if(strlen(name) >= sizeof(device->name))
+    // - addresse Ip / masque non valide
+    if(strlen(name) >= sizeof(DevicePtr->name))
         return ERR_STR_LENGTH;
 
-    Return_code result = checkLocalAddress(ip, mask);
+    Return_code result = checkLocalAddress(Ip, Mask);
     if (result != SUCCESS)
         return result;
     
-    if(!isValidMask(mask))
+    if(!isValidMask(Mask))
         return ERR_INVALID_MASK;    
     
-    // code d'init / ajout device
-    strcpy(device->name, name);
-    device->type = type;    
-    device->ipAddress = ip;
-    device->subnet_mask = mask;
-    device->status = status;
+    // code d'init / ajout DevicePtr
+    strcpy(DevicePtr->name, name);
+    DevicePtr->type = type;    
+    DevicePtr->ipAddress = Ip;
+    DevicePtr->subnet_mask = Mask;
+    DevicePtr->status = status;
 
     return SUCCESS;
 
@@ -96,20 +96,20 @@ Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4
   ******      GETTERS     *****
   *****************************/
 
-void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[16])
+void getDeviceIpv4FromStructToString(Ipv4 IpIn, char IpOut[16])
 {
-    assert(ipOut != NULL);
+    assert(IpOut != NULL);
 
-    snprintf(ipOut, 16, "%u.%u.%u.%u",
-        (ipIn.address >> 24) & 0xFFu,
-        (ipIn.address >> 16) & 0xFFu,
-        (ipIn.address >> 8)  & 0xFFu,
-         ipIn.address        & 0xFFu);  
+    snprintf(IpOut, 16, "%u.%u.%u.%u",
+        (IpIn.address >> 24) & 0xFFu,
+        (IpIn.address >> 16) & 0xFFu,
+        (IpIn.address >> 8)  & 0xFFu,
+         IpIn.address        & 0xFFu);  
 }
 
-Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut)
+Return_code getDeviceIpv4FromStringToStruct(char IpIn[16], Ipv4 *IpOut)
 {
-    assert(ipIn != NULL && ipOut != NULL);
+    assert(IpIn != NULL && IpOut != NULL);
 
     int octet1;
     int octet2;
@@ -121,15 +121,15 @@ Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut)
     // etape 1 : recup des 4 octets depuis le tab de char buffer
     // %n récupère le nbre de caractère consommé par sscanf
     // si nbre de caractère < taille buffer alors il reste des éléments excédentaires
-    if(sscanf(ipIn, "%d.%d.%d.%d%n", &octet1, 
+    if(sscanf(IpIn, "%d.%d.%d.%d%n", &octet1, 
                                         &octet2, 
                                         &octet3, 
                                         &octet4,
                                         &pos) != 4)
         return ERR_INVALID_DECIMAL_ADDRESS;
 
-    // étape 2: si la string ipIn plus grande que pos alors valeur reçue trop grande
-    if(pos != (int)strlen(ipIn))
+    // étape 2: si la string IpIn plus grande que pos alors valeur reçue trop grande
+    if(pos != (int)strlen(IpIn))
         return ERR_INVALID_DECIMAL_ADDRESS;
 
     // etape 3 : vérifier que chaque octet soit compris dans la plage autorisée 0 à 255
@@ -139,7 +139,7 @@ Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut)
        !isDecimalBetween0And255(octet4))
         return ERR_OCTET_SIZE;
    
-    ipOut->address = IPV4(octet1, octet2, octet3, octet4);
+    IpOut->address = IPV4(octet1, octet2, octet3, octet4);
 
     return SUCCESS;
 }

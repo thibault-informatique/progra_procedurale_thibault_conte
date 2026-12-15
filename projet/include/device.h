@@ -82,18 +82,18 @@
     
     // nom - type - ADRESSE IP - MASQUE - STATUT
 
-    Return_code setDeviceName(Device *device, const char newName[]);    
+    Return_code setDeviceName(Device *DevicePtr, const char newName[]);    
 
-    void setDeviceType(Device *device, Device_type newType);
+    void setDeviceType(Device *DevicePtr, Device_type newType);
 
-    Return_code setDeviceIpAddressAndMask(Device *device, Ipv4 address, Ipv4 mask);
+    Return_code setDeviceIpAddressAndMask(Device *DevicePtr, Ipv4 Address, Ipv4 Mask);
 
-    void setDeviceStatus(Device *device, Device_status newStatus);
+    void setDeviceStatus(Device *DevicePtr, Device_status newStatus);
 
     /*** GETTERS ***/
-    // mettre ipOut[16] documente le fait que la string doit faire une taille de 16 - '\0'
-    void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[16]);
-    Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut);
+    // mettre IpOut[16] documente le fait que la string doit faire une taille de 16 - '\0'
+    void getDeviceIpv4FromStructToString(Ipv4 IpIn, char IpOut[16]);
+    Return_code getDeviceIpv4FromStringToStruct(char IpIn[16], Ipv4 *IpOut);
 
     void getDeviceStatusFromEnumToString(Device_status status, char statusOut[30]);
     Device_type getDeviceTypeFromStringToEnum(const char *typeStr);
@@ -101,6 +101,6 @@
     void getDeviceTypeFromEnumToString(Device_type type, char typeOut[20]);    
     Device_status getDeviceStatusFromStringToEnum(const char *statusStr);
 
-    Return_code initDevice(Device *device, const char name[], Device_type type, Ipv4 ip, Ipv4 mask, Device_status status);
+    Return_code initDevice(Device *DevicePtr, const char name[], Device_type type, Ipv4 Ip, Ipv4 Mask, Device_status status);
 
 #endif

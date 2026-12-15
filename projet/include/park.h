@@ -15,20 +15,20 @@ typedef struct
 ******  CRUD  PARK LISTE  *****
 *****************************/
 
-void initParkList(Park *park);
+void initParkList(Park *ParkPtr);
 
 /*** PARK LISTE CHAINEE***/
-int addDeviceParkSortedByName(Park *park, Device newDevice);
+int addDeviceParkSortedByName(Park *ParkPtr, Device NewDevice);
 
-// si device trouvé => retourne 0 , -1 sinon
-int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, Device **currentOut);
+// si DevicePtr trouvé => retourne 0 , -1 sinon
+int findDeviceIntoList(const Park *ParkPtr, const char name[], Device **prevOut, Device **currentOut);
 
-bool updateDeviceFromList(Park *park, Device* device);
-bool removeDeviceFromList(Park *park, const char name[]);
+bool updateDeviceFromList(Park *ParkPtr, Device* DevicePtr);
+bool removeDeviceFromList(Park *ParkPtr, const char name[]);
 
-int restoreDeletedDevice(Park *p, Device *lastDeletedDevice);
+int restoreDeletedDevice(Park *P, Device *LastDeletedDevice);
 
-void freePark(Park *park);
+void freePark(Park *ParkPtr);
 
 /****************************
 *** SORT/ SEARCH DEVICE ****
@@ -39,10 +39,10 @@ void freePark(Park *park);
 
 // Le tri par IP servira uniquement à faire une recherche (tri par sélection vu la cinquantaine d'équipements)
 // tri plus élaboré nécessaire si des centaines voir des milliers d'équipements à traiter
-void sortDeviceByIp(const Park *park, Device* tab[], int n);
+void sortDeviceByIp(const Park *ParkPtr, Device* tab[], int n);
 
-void searchDeviceByType(const Park *park, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices);
-void searchDeviceByStatus(const Park *park, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices);
+void searchDeviceByType(const Park *ParkPtr, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices);
+void searchDeviceByStatus(const Park *ParkPtr, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices);
 
 Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn);
 
@@ -66,10 +66,10 @@ typedef struct
     int nbDevices;
 } SubnetStat;
 
-void computeParkStats(const Park *park, ParkStats *stats);
+void computeParkStats(const Park *ParkPtr, ParkStats *Stats);
 
-// remplit subs (tableau de taille park->nbOfDevice alloué par l'appelant)
+// remplit Subs (tableau de taille ParkPtr->nbOfDevice alloué par l'appelant)
 // et renvoie le nombre de sous-réseaux distincts
-int collectSubnetStats(const Park *park, SubnetStat subs[]);
+int collectSubnetStats(const Park *ParkPtr, SubnetStat Subs[]);
 
 #endif

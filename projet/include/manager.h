@@ -25,31 +25,31 @@ Device_status setStatus();
 
 
 /*** HANDLERS CREATE-UPDATE ***/
-Return_code handleCreateDevice(Device *device);
+Return_code handleCreateDevice(Device *DevicePtr);
 
-Return_code handleCreateOrUpdateName(Device *device);
-Return_code handleCreateOrUpdateType(Device *device);
-Return_code handleCreateOrUpdateAddressAndMask(Device *device);
-Return_code handleCreateOrUpdateStatus(Device *device);
+Return_code handleCreateOrUpdateName(Device *DevicePtr);
+Return_code handleCreateOrUpdateType(Device *DevicePtr);
+Return_code handleCreateOrUpdateAddressAndMask(Device *DevicePtr);
+Return_code handleCreateOrUpdateStatus(Device *DevicePtr);
 
 /*** MENUS MANAGER ***/
-void handleDeviceMenu(Park *park);
+void handleDeviceMenu(Park *ParkPtr);
 
-void handleSortSearchMenu(Park *park);
+void handleSortSearchMenu(Park *ParkPtr);
 
-void handleSavePark(const Park *park);
+void handleSavePark(const Park *ParkPtr);
 
-void handleLoadPark(Park *park);
+void handleLoadPark(Park *ParkPtr);
 
-void handleNetworkCalculMenu(Park *park);
+void handleNetworkCalculMenu(Park *ParkPtr);
 
-//void handleAddDevce(Park *park);
-void handleAddDevice(Park *park);
+//void handleAddDevce(Park *ParkPtr);
+void handleAddDevice(Park *ParkPtr);
 
-void handleReadDevice(Park *park);
+void handleReadDevice(Park *ParkPtr);
 
-void handleUpdateDevice(Park *park);
+void handleUpdateDevice(Park *ParkPtr);
 
-void handleRemoveDevice(Park *park);
+void handleRemoveDevice(Park *ParkPtr);
 
 #endif

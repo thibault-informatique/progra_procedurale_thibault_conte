@@ -25,9 +25,9 @@ int main (void)
     int userChoice = -1;
 
     // allocation statique car header d'une liste chainée qui sera constituée de Device crée par des allocations dynamiques
-    Park park;
+    Park MainPark;
 
-    initParkList(&park);
+    initParkList(&MainPark);
 
     
     // MENU PRINCIPAL
@@ -49,22 +49,22 @@ int main (void)
                 displayEndMessage();               
                 break;
             case 1 :                
-                handleDeviceMenu(&park);
+                handleDeviceMenu(&MainPark);
                 break;
             case 2 : 
-                handleSortSearchMenu(&park);
+                handleSortSearchMenu(&MainPark);
                 break;
             case 3 :
-                handleNetworkCalculMenu(&park);
+                handleNetworkCalculMenu(&MainPark);
                 break;
             case 4 :
-                displayStat(&park);
+                displayStat(&MainPark);
                 break;
             case 5 :
-                handleSavePark(&park);
+                handleSavePark(&MainPark);
                 break;
             case 6 :
-                handleLoadPark(&park);
+                handleLoadPark(&MainPark);
                 break;
 
 #if DEBUG

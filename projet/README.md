@@ -2,25 +2,12 @@
 
 4. Calculs réseau à finir
 
-
-
-
-6. Vérifier tous les TODO
-
 7. Ecriture correcte du README.md : para par ex lors de l'éxecution du programme
-
-9. Passer paramètres en arguments lors de l'exécution du programme 
 
 0. Amélioration:
 - struct Device => membre name[] a intérêt à passer en char *name pour moins gaspiller de place
 - const char * pour afficher/print IPv4 en décimal afin de formater la taille?
-- option réinit le parc
-- main allégé: switchcase dans fct handle(int choice)
-- Sauver ou charger 1 ou plusieurs fichiers
-- IPv6
-- PascalCase pour les struct
-- file.c et file.h ?
-- annuler dernière action? | dernière suppression?
+
 
 
 
@@ -37,14 +24,21 @@ Décembre 2026
 
 - encoder une adresse IP va de pair avec un encodage de masque de réseau et vice-versa
 
-## Compilation
+## Compilation via Makefile
+mingw32-make run
+
+### Version simplifiée :
 ```gcc -Wall -Wextra -Wpedantic -std=c23 *.c -o prog```
 
-## BONUS:
+## Idées d'amélioration future:
 
 - ajout IPv6
 
-- en ligne de commandes, en paramètres lors du lancement du programme
+- main allégé: switchcase dans fct handle(int choice)
+
+- main: option réinit le parc
+
+- passer paramètres en ligne de commandes lors du lancement du programme (int argc, char **argv)
 
  => utiliser argc / argv pour récupérer les arguments via
     -h : info général du programme
@@ -55,4 +49,6 @@ Décembre 2026
 - charger , sauvegarder permet de choisir le nom du fichier à sauvegarder/charger
 
 - algorithmes récursifs => tri par sélection récursif || recherche dichotomique récursive
+
+- annuler dernière action? | dernière suppression?
 

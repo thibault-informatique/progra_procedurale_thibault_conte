@@ -20,13 +20,13 @@ void displayMessageReturnCode(Return_code code);
 /***  AFFICHAGE DES MENUS ***/
 void displayMainPage(void);
 
-void displayDevicesMenu(const Park *park);
+void displayDevicesMenu(const Park *ParkPtr);
 
 void displayCrudMenu(Crud_display_choice crud);
 
-void displaySortSearchMenu(const Park *park);
+void displaySortSearchMenu(const Park *ParkPtr);
 
-void displayNetworkCalculMenu(const Park *park);
+void displayNetworkCalculMenu(const Park *ParkPtr);
 
 /***  AFFICHAGE DES SOUS MENUS ***/
 
@@ -55,21 +55,21 @@ void printTryAgainChoice();
 
 void printAskConfirmation();
 
-void printDecimalIpv4(const Ipv4 ip);
+void printDecimalIpv4(const Ipv4 Ip);
 
-void printHexaIpv4(const Ipv4 ip);
+void printHexaIpv4(const Ipv4 Ip);
 
-void printDevice(const Device *device);
+void printDevice(const Device *DevicePtr);
 
-void printDeviceNameAndAddress(const Device *device);
+void printDeviceNameAndAddress(const Device *DevicePtr);
 
-// NB: le premier device index 0 aura la valeur n°1 pour l'utilisateur
-void displayPark(Park *park);
+// NB: le premier DevicePtr index 0 aura la valeur n°1 pour l'utilisateur
+void displayPark(Park *ParkPtr);
 
-void displayNameAndAddressFromPark(Park *park);
+void displayNameAndAddressFromPark(Park *ParkPtr);
 
-// page unique de statistiques du parc (calculs délégués à park.c)
-void displayStat(const Park *park);
+// page unique de statistiques du parc (calculs délégués à ParkPtr.c)
+void displayStat(const Park *ParkPtr);
 
 
 

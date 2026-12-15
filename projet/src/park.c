@@ -19,43 +19,43 @@ static void selectionSortByIp(Device *t[], int n);
 ******  CRUD  PARK TAB  *****
 *****************************/
 
-void initParkList(Park *park)
+void initParkList(Park *ParkPtr)
 {
-    assert (park != NULL);
+    assert (ParkPtr != NULL);
 
-    park->header = NULL;
-    park->nbOfDevice = 0;
+    ParkPtr->header = NULL;
+    ParkPtr->nbOfDevice = 0;
 }
 
 //  gestion nécessaire
 // - parc vide
 // - insertion en tête vs au milieu /fin
 // - doublon
-int addDeviceParkSortedByName(Park *park,Device newDevice)
+int addDeviceParkSortedByName(Park *ParkPtr,Device NewDevice)
 {
-    assert (park!= NULL);
+    assert (ParkPtr!= NULL);
 
     // allocation dynamique
-    Device *new = (Device*) malloc (sizeof(*new));
+    Device *New = (Device*) malloc (sizeof(*New));
 
-    if(new == NULL)
+    if(New == NULL)
     {
         fprintf(stderr, "Erreur allocation dynamique dans addDevceParkSortByName()\n");
         return -1;
     }
 
-    *new = newDevice;
+    *New = NewDevice;
 
     /*** cas 1 parc vide ***/
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
-        // copie du device dans le noeud alloué
+        // copie du DevicePtr dans le noeud alloué
 
-        new->suivant = NULL;
+        New->suivant = NULL;
         // ajout au parc
-        park->header = new;
-        park->nbOfDevice++;
+        ParkPtr->header = New;
+        ParkPtr->nbOfDevice++;
 
         return 0;
     }
@@ -64,47 +64,47 @@ int addDeviceParkSortedByName(Park *park,Device newDevice)
 
     // rechercher emplacement via l ordre alphabétique et strcmp
 
-    Device *prev = NULL;
-    Device *current = park->header;
+    Device *Prev = NULL;
+    Device *Current = ParkPtr->header;
 
     // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
-    while(current != NULL && strcmp(newDevice.name, current->name) >0)
+    while(Current != NULL && strcmp(NewDevice.name, Current->name) >0)
     {
-        prev = current;
-        current = current->suivant;
+        Prev = Current;
+        Current = Current->suivant;
     }
 
     // si noms identiques => erreur
-    // il faut exclure current != NULL pour éviter de faire planter strcmp
-    if (current != NULL && strcmp(newDevice.name, current->name) == 0)
+    // il faut exclure Current != NULL pour éviter de faire planter strcmp
+    if (Current != NULL && strcmp(NewDevice.name, Current->name) == 0)
     {
         fprintf(stdout, "Erreur le nom existe déjà");
 
-        free(new);
+        free(New);
         return -1;
     }
 
     // on doit l'insérer alors entre le précédent et l'actuel
-    new->suivant = current;
+    New->suivant = Current;
 
     // si nouvel élément prend la place du header
-    if(prev == NULL)
-        park->header = new;
+    if(Prev == NULL)
+        ParkPtr->header = New;
     else
-        prev->suivant = new;
+        Prev->suivant = New;
 
-    park->nbOfDevice++;
+    ParkPtr->nbOfDevice++;
 
     return 0;
 }
 
-int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, Device **currentOut)
+int findDeviceIntoList(const Park *ParkPtr, const char name[], Device **prevOut, Device **currentOut)
 {
-    assert(park != NULL && name != NULL && prevOut != NULL && currentOut != NULL);
+    assert(ParkPtr != NULL && name != NULL && prevOut != NULL && currentOut != NULL);
 
     // parc vide
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Parc vide: recherche impossible\n");
         return -1;
@@ -115,7 +115,7 @@ int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, De
     /***********************************************/
 
     *prevOut = NULL;
-    *currentOut = park->header;
+    *currentOut = ParkPtr->header;
 
     // rechercher emplacement via l ordre alphabétique et strcmp
     // on avance tant que le nom du nouvel appareil est plus loin dans l'ordre alpha que le nom testé de l'élément courant
@@ -135,9 +135,9 @@ int findDeviceIntoList(const Park *park, const char name[], Device **prevOut, De
 }
 
 
-bool updateDeviceFromList(Park *park, Device* device)
+bool updateDeviceFromList(Park *ParkPtr, Device* DevicePtr)
 {
-    assert (park != NULL && device != NULL);
+    assert (ParkPtr != NULL && DevicePtr != NULL);
 
     displayCrudMenu(DISPLAY_UPDATE);
 
@@ -149,14 +149,14 @@ bool updateDeviceFromList(Park *park, Device* device)
 // - élément non trouvé
 // - suppression de la tête
 // - suppression au milieu et queue
-bool removeDeviceFromList(Park *park, const char name[])
+bool removeDeviceFromList(Park *ParkPtr, const char name[])
 {
-    assert(park != NULL && name != NULL);
+    assert(ParkPtr != NULL && name != NULL);
 
     /*** cas 1 ***/
     // parc vide
 
-    if(park->nbOfDevice == 0)
+    if(ParkPtr->nbOfDevice == 0)
     {
         puts("Parc vide: aucun élément à supprimer\n");
         return false;
@@ -165,10 +165,10 @@ bool removeDeviceFromList(Park *park, const char name[])
 
     // recherche élément et gestion des 3 cas restants
 
-    Device *prev = NULL;
-    Device *current = park->header;
+    Device *Prev = NULL;
+    Device *Current = ParkPtr->header;
 
-    if(!findDeviceIntoList(park, name, &prev, &current))
+    if(!findDeviceIntoList(ParkPtr, name, &Prev, &Current))
     {
         fprintf(stdout, "Equipement non trouvé\n");
         return false;
@@ -177,40 +177,40 @@ bool removeDeviceFromList(Park *park, const char name[])
     /*** cas 2 ***/
     // noeud à supprimer = tête de liste
 
-    if(prev == NULL)
+    if(Prev == NULL)
     {
-        Device *temp = park->header;
-        park->header = park->header->suivant;
+        Device *Temp = ParkPtr->header;
+        ParkPtr->header = ParkPtr->header->suivant;
 
-        park->nbOfDevice--;
+        ParkPtr->nbOfDevice--;
 
-        free(temp);
+        free(Temp);
         return true;
     }
 
 
     /*** cas 3 et 4***/
     // suppression milieu et fin de liste
-    // identique car si fin de liste, current->suivant == NULL
+    // identique car si fin de liste, Current->suivant == NULL
 
-    prev->suivant = current->suivant;
-    free(current);
-    park->nbOfDevice--;
+    Prev->suivant = Current->suivant;
+    free(Current);
+    ParkPtr->nbOfDevice--;
 
     return true;
 }
 
-void freePark(Park *park)
+void freePark(Park *ParkPtr)
 {
-    assert (park != NULL);
+    assert (ParkPtr != NULL);
 
-    while(park->header != NULL)
+    while(ParkPtr->header != NULL)
     {
-        Device *temp = park->header;
-        park->header = temp->suivant;
-        free(temp);
+        Device *Temp = ParkPtr->header;
+        ParkPtr->header = Temp->suivant;
+        free(Temp);
     }
-    park->nbOfDevice = 0;
+    ParkPtr->nbOfDevice = 0;
 }
 
 
@@ -222,9 +222,9 @@ static void swapDevice(Device *t[], int tabLength, int i, int j)
 {
     assert(t != NULL && i >= 0 && i < tabLength && j >= 0 && j < tabLength);
 
-    Device *temp = t[i];
+    Device *Temp = t[i];
     t[i] = t[j];
-    t[j] = temp;
+    t[j] = Temp;
 }
 
 // on prend un élément à G, dans tous ceux à sa D on cherche le plus petit(min)
@@ -240,7 +240,7 @@ static void selectionSortByIp(Device *t[], int n)
 
         for (int j = i + 1; j < n; j++)
         {
-            // on recherche la plus petite IP en commençant à device i + 1
+            // on recherche la plus petite IP en commençant à DevicePtr i + 1
             if (t[j]->ipAddress.address < t[minIdx]->ipAddress.address)
             {
                 minIdx = j;
@@ -257,79 +257,79 @@ static void selectionSortByIp(Device *t[], int n)
 
 
 // tri par sélection pour ordonner par IP croissant
-// stockage dans tab de pointeurs device
-void sortDeviceByIp(const Park *park, Device* tab[], int n)
+// stockage dans tab de pointeurs DevicePtr
+void sortDeviceByIp(const Park *ParkPtr, Device* tab[], int n)
 {
-    assert(park != NULL && tab != NULL && n >= 0 && park->nbOfDevice == n);
+    assert(ParkPtr != NULL && tab != NULL && n >= 0 && ParkPtr->nbOfDevice == n);
 
     // cas parc vide
-    if (park->nbOfDevice == 0)
+    if (ParkPtr->nbOfDevice == 0)
     {
         printf("Le parc est vide\n");
         return;
     }
 
-    Device *current = park->header;
+    Device *Current = ParkPtr->header;
 
     // on copie les pointeurs des devices du parc dans le tableau
-    for (int i = 0; i < n; i++, current = current->suivant)
-        tab[i] = current;
+    for (int i = 0; i < n; i++, Current = Current->suivant)
+        tab[i] = Current;
 
-    // on trie les devices basés sur leur adresse ip
+    // on trie les devices basés sur leur adresse Ip
     selectionSortByIp(tab,n);
 }
 
 
-void searchDeviceByType(const Park *park, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices)
+void searchDeviceByType(const Park *ParkPtr, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices)
 {
-    assert(park != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && park->nbOfDevice == tabLength);
+    assert(ParkPtr != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && ParkPtr->nbOfDevice == tabLength);
 
     // cas parc vide
-    if (park->nbOfDevice == 0)
+    if (ParkPtr->nbOfDevice == 0)
     {
         printf("Le parc est vide\n");
         return;
     }
 
-    Device *current = park->header;
+    Device *Current = ParkPtr->header;
     *nbOfCopiedDevices = 0;
 
     // on copie les pointeurs des devices du parc dans le tableau s'ils ont le bon type
     // le tableau où on copie est incrémenté seulement si un pointeur y est copié
-    for (int i = 0; i < tabLength; i++, current = current->suivant)
-        if(current->type == searchType)
+    for (int i = 0; i < tabLength; i++, Current = Current->suivant)
+        if(Current->type == searchType)
         {
-            tab[(*nbOfCopiedDevices)++] = current;
+            tab[(*nbOfCopiedDevices)++] = Current;
         }
 }
 
 
-void searchDeviceByStatus(const Park *park, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices)
+void searchDeviceByStatus(const Park *ParkPtr, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices)
 {
-    assert(park != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && park->nbOfDevice == tabLength);
+    assert(ParkPtr != NULL && tab != NULL && nbOfCopiedDevices != NULL && tabLength >= 0 && ParkPtr->nbOfDevice == tabLength);
 
     // cas parc vide
-    if (park->nbOfDevice == 0)
+    if (ParkPtr->nbOfDevice == 0)
     {
         printf("Le parc est vide\n");
         return;
     }
 
-    Device *current = park->header;
+    Device *Current = ParkPtr->header;
     *nbOfCopiedDevices = 0;
 
     // on copie les pointeurs des devices du parc dans le tableau s'ils ont le bon statut
     // le tableau où on copie est incrémenté seulement si un pointeur y est copié
-    for (int i = 0; i < tabLength; i++, current = current->suivant)
-        if(current->status == searchStatus)
+    for (int i = 0; i < tabLength; i++, Current = Current->suivant)
+        if(Current->status == searchStatus)
         {
-            tab[(*nbOfCopiedDevices)++] = current;
+            tab[(*nbOfCopiedDevices)++] = Current;
         }
 }
 
 
 // sortDeviceByIp obligatoire avant cette fonction (tab trié nécessaire)
-// recherche dichotomique depuis un tab de pointeurs device et pas via le parc!
+// recherche dichotomique depuis un tab de pointeurs DevicePtr et pas via le parc!
 Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn)
 {
     assert(tab != NULL && n >= 0);
@@ -370,45 +370,45 @@ Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn)
 ***    STATISTIQUES     ****
 *****************************/
 
-void computeParkStats(const Park *park, ParkStats *stats)
+void computeParkStats(const Park *ParkPtr, ParkStats *Stats)
 {
-    assert(park != NULL && stats != NULL);
+    assert(ParkPtr != NULL && Stats != NULL);
 
-    stats->totalDevices = park->nbOfDevice;
+    Stats->totalDevices = ParkPtr->nbOfDevice;
 
     for(int i = 0; i < NB_DEVICE_TYPES; i++)
-        stats->byType[i] = 0;
+        Stats->byType[i] = 0;
     for(int i = 0; i < NB_DEVICE_STATUS; i++)
-        stats->byStatus[i] = 0;
+        Stats->byStatus[i] = 0;
 
-    // parcours de la liste réelle : stats toujours à jour du contenu du parc
-    for(const Device *d = park->header; d != NULL; d = d->suivant)
+    // parcours de la liste réelle : Stats toujours à jour du contenu du parc
+    for(const Device *D = ParkPtr->header; D != NULL; D = D->suivant)
     {
-        // incrémente la valeur du tableau correspondant au type (d->type)
+        // incrémente la valeur du tableau correspondant au type (D->type)
         // ex si un switch => la case "switch" vaudra + 1 dans le tableau
-        stats->byType[d->type]++;
-        stats->byStatus[d->status]++;
+        Stats->byType[D->type]++;
+        Stats->byStatus[D->status]++;
     }
 }
 
-int collectSubnetStats(const Park *park, SubnetStat subs[])
+int collectSubnetStats(const Park *ParkPtr, SubnetStat Subs[])
 {
-    assert(park != NULL && subs != NULL);
+    assert(ParkPtr != NULL && Subs != NULL);
 
     int nbSubnets = 0;
 
-    for(const Device *d = park->header; d != NULL; d = d->suivant)
+    for(const Device *D = ParkPtr->header; D != NULL; D = D->suivant)
     {
         // le calcul réseau est délégué à network.c (pas de & brut ici)
-        Ipv4 net = {0};
-        if(getNetworkAddress(d->ipAddress, d->subnet_mask, &net) != SUCCESS)
-            continue; // masque invalide : on ignore ce device
+        Ipv4 Net = {0};
+        if(getNetworkAddress(D->ipAddress, D->subnet_mask, &Net) != SUCCESS)
+            continue; // masque invalide : on ignore ce DevicePtr
 
         int found = -1;
         for(int i = 0; i < nbSubnets; i++)
             // vérifie si couple adresse réseau / masque est connu
-            if(subs[i].networkAddress.address == net.address &&
-               subs[i].mask.address == d->subnet_mask.address)
+            if(Subs[i].networkAddress.address == Net.address &&
+               Subs[i].mask.address == D->subnet_mask.address)
             {
                 found = i;
                 break;
@@ -416,14 +416,14 @@ int collectSubnetStats(const Park *park, SubnetStat subs[])
         // si sous réseau pas connu, on crée une nouvelle entrée avec Device = 1
         if(found == -1)
         {
-            subs[nbSubnets].networkAddress = net;
-            subs[nbSubnets].mask = d->subnet_mask;
-            subs[nbSubnets].nbDevices = 1;
+            Subs[nbSubnets].networkAddress = Net;
+            Subs[nbSubnets].mask = D->subnet_mask;
+            Subs[nbSubnets].nbDevices = 1;
             nbSubnets++;
         }
         // sinon on incrémente simplement le nbre de Devices
         else
-            subs[found].nbDevices++;
+            Subs[found].nbDevices++;
     }
 
     return nbSubnets;
