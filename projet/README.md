@@ -1,16 +1,3 @@
-# TODO 14/11/26
-
-4. Calculs réseau à finir
-
-7. Ecriture correcte du README.md : para par ex lors de l'éxecution du programme
-
-0. Amélioration:
-- struct Device => membre name[] a intérêt à passer en char *name pour moins gaspiller de place
-- const char * pour afficher/print IPv4 en décimal afin de formater la taille?
-
-
-
-
 ## Network Manager 
 **Projet fin de cours Programmation Procédurale ITLg**
 
@@ -30,7 +17,7 @@ mingw32-make run
 ### Version simplifiée :
 ```gcc -Wall -Wextra -Wpedantic -std=c23 *.c -o prog```
 
-## Idées d'amélioration future:
+## Idées d'améliorations futures:
 
 - ajout IPv6
 
