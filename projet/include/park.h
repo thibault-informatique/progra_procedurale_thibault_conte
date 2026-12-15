@@ -46,4 +46,30 @@ void searchDeviceByStatus(const Park *park, Device* tab[], int tabLength, Device
 
 Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn);
 
+/****************************
+***    STATISTIQUES     ****
+*****************************/
+
+// statistiques globales calculées depuis le contenu réel du parc
+typedef struct
+{
+    int totalDevices;
+    int byType[NB_DEVICE_TYPES];    // indexé par Device_type
+    int byStatus[NB_DEVICE_STATUS]; // indexé par Device_status
+} ParkStats;
+
+// un sous-réseau distinct avec le nombre d'équipements qu'il contient
+typedef struct
+{
+    Ipv4 networkAddress; // calculée par getNetworkAddress() (network.c)
+    Ipv4 mask;
+    int nbDevices;
+} SubnetStat;
+
+void computeParkStats(const Park *park, ParkStats *stats);
+
+// remplit subs (tableau de taille park->nbOfDevice alloué par l'appelant)
+// et renvoie le nombre de sous-réseaux distincts
+int collectSubnetStats(const Park *park, SubnetStat subs[]);
+
 #endif

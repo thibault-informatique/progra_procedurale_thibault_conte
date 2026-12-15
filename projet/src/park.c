@@ -6,6 +6,7 @@
 
 #include "../include/park.h"
 #include "../include/display.h"
+#include "../include/network.h"
 
 /****************************
 ******  ORDER NETWORK  ******
@@ -362,4 +363,68 @@ Device *dichotomicSearchByIp(Device *tab[], int n, Ipv4 IpIn)
 
     // si aucune valeur trouvée
     return NULL;
+}
+
+
+/****************************
+***    STATISTIQUES     ****
+*****************************/
+
+void computeParkStats(const Park *park, ParkStats *stats)
+{
+    assert(park != NULL && stats != NULL);
+
+    stats->totalDevices = park->nbOfDevice;
+
+    for(int i = 0; i < NB_DEVICE_TYPES; i++)
+        stats->byType[i] = 0;
+    for(int i = 0; i < NB_DEVICE_STATUS; i++)
+        stats->byStatus[i] = 0;
+
+    // parcours de la liste réelle : stats toujours à jour du contenu du parc
+    for(const Device *d = park->header; d != NULL; d = d->suivant)
+    {
+        // incrémente la valeur du tableau correspondant au type (d->type)
+        // ex si un switch => la case "switch" vaudra + 1 dans le tableau
+        stats->byType[d->type]++;
+        stats->byStatus[d->status]++;
+    }
+}
+
+int collectSubnetStats(const Park *park, SubnetStat subs[])
+{
+    assert(park != NULL && subs != NULL);
+
+    int nbSubnets = 0;
+
+    for(const Device *d = park->header; d != NULL; d = d->suivant)
+    {
+        // le calcul réseau est délégué à network.c (pas de & brut ici)
+        Ipv4 net = {0};
+        if(getNetworkAddress(d->ipAddress, d->subnet_mask, &net) != SUCCESS)
+            continue; // masque invalide : on ignore ce device
+
+        int found = -1;
+        for(int i = 0; i < nbSubnets; i++)
+            // vérifie si couple adresse réseau / masque est connu
+            if(subs[i].networkAddress.address == net.address &&
+               subs[i].mask.address == d->subnet_mask.address)
+            {
+                found = i;
+                break;
+            }
+        // si sous réseau pas connu, on crée une nouvelle entrée avec Device = 1
+        if(found == -1)
+        {
+            subs[nbSubnets].networkAddress = net;
+            subs[nbSubnets].mask = d->subnet_mask;
+            subs[nbSubnets].nbDevices = 1;
+            nbSubnets++;
+        }
+        // sinon on incrémente simplement le nbre de Devices
+        else
+            subs[found].nbDevices++;
+    }
+
+    return nbSubnets;
 }

@@ -12,8 +12,6 @@
 #include "../include/manager.h"
 #include "../include/network.h"
 
- // TODO fct pour convertir de IP 4 Bytes vers binaires et vice versa
-
 int main (void)
 {
      #ifdef _WIN32
@@ -60,7 +58,7 @@ int main (void)
                 handleNetworkCalculMenu(&park);
                 break;
             case 4 :
-                // stats
+                displayStat(&park);
                 break;
             case 5 :
                 handleSavePark(&park);

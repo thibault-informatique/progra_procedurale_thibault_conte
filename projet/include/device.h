@@ -62,6 +62,10 @@
         
     } Device_status;
 
+// nombre de valeurs des enums ci-dessus (utile pour des tableaux indexés par enum, ex: statistiques)
+#define NB_DEVICE_TYPES  9
+#define NB_DEVICE_STATUS 5
+
     typedef struct Device
     {
         char name[DEVICE_NAME_LENGTH];
@@ -87,7 +91,7 @@
     void setDeviceStatus(Device *device, Device_status newStatus);
 
     /*** GETTERS ***/
-
+    // mettre ipOut[16] documente le fait que la string doit faire une taille de 16 - '\0'
     void getDeviceIpv4FromStructToString(Ipv4 ipIn, char ipOut[16]);
     Return_code getDeviceIpv4FromStringToStruct(char ipIn[16], Ipv4 *ipOut);
 

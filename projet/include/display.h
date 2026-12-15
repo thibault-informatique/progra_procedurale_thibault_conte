@@ -68,6 +68,9 @@ void displayPark(Park *park);
 
 void displayNameAndAddressFromPark(Park *park);
 
+// page unique de statistiques du parc (calculs délégués à park.c)
+void displayStat(const Park *park);
+
 
 
 #endif

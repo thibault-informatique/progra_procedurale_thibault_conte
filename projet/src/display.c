@@ -1,9 +1,11 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <assert.h>
 
 #include "../include/display.h"
 #include "../include/compat.h"
 #include "../include/park.h"
+#include "../include/network.h"
 
 #define GREEN "\033[32m"
 #define CYAN  "\033[36m"
@@ -423,4 +425,74 @@ void displayNameAndAddressFromPark(Park *park)
         printf(BOLD "Equipement n°%d\n" RESET, nb++);
         printDeviceNameAndAddress(temp);
     }
+}
+
+void displayStat(const Park *park)
+{
+    assert(park != NULL);
+
+    puts(CYAN BOLD "\n\t\t Statistiques du parc\n" RESET);
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
+    // calculs délégués à park.c
+    ParkStats stats;
+    computeParkStats(park, &stats);
+
+    SubnetStat *subs = malloc(park->nbOfDevice * sizeof(*subs));
+    if(subs == NULL)
+    {
+        fprintf(stderr, "Erreur allocation dans displayStat()\n");
+        return;
+    }
+    int nbSubnets = collectSubnetStats(park, subs);
+
+    // 1) nombre total d'équipements
+    printf("\nNombre total d'équipements : %d\n", stats.totalDevices);
+
+    // 2) répartition par type
+    puts("\n--- Répartition par type ---");
+    for(int t = ROUTER; t <= UNKNOWN; t++)
+    {
+        if(stats.byType[t] == 0)
+            continue; // seuls les types présents sont affichés
+
+        char label[20];
+        getDeviceTypeFromEnumToString((Device_type)t, label);
+        printf("  %-14s : %d\n", label, stats.byType[t]);
+    }
+
+    // 3) actifs / inactifs
+    int active   = stats.byStatus[STATUS_ONLINE];
+    int inactive = stats.totalDevices - active;
+
+    puts("\n--- Statut (actifs / inactifs) ---");
+    for(int s = STATUS_ONLINE; s <= STATUS_UNKNOWN; s++)
+    {
+        if(stats.byStatus[s] == 0)
+            continue;
+
+        char label[30];
+        getDeviceStatusFromEnumToString((Device_status)s, label);
+        printf("  %-12s : %d\n", label, stats.byStatus[s]);
+    }
+    printf("  Actifs (ONLINE)   : %d\n", active);
+    printf("  Inactifs (autres) : %d\n", inactive);
+    printf("  Taux de disponibilité : %.1f %%\n", 100.0 * active / stats.totalDevices);
+
+    // 4) répartition par sous-réseau
+    puts("\n--- Répartition par sous-réseau ---");
+    printf("  Nombre de sous-réseaux distincts : %d\n", nbSubnets);
+    for(int i = 0; i < nbSubnets; i++)
+    {
+        printf("  ");
+        printDecimalIpv4(subs[i].networkAddress);
+        printf("/%u : %d équipement(s)\n", getPrefix(subs[i].mask), subs[i].nbDevices);
+    }
+
+    free(subs);
 }
