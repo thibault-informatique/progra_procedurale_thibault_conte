@@ -6,13 +6,11 @@
     #include <windows.h>
 #endif
 
+#include "../include/constants.h"
 #include "../include/display.h"
 #include "../include/device.h"
 #include "../include/manager.h"
 #include "../include/network.h"
-#include "../include/constants.h"
-
-#define NB_OF_DEVICES 3
 
  // TODO fct pour convertir de IP 4 Bytes vers binaires et vice versa
 
@@ -33,16 +31,7 @@ int main (void)
 
     initParkList(&park);
 
-    // Ipv4 mask = {.address = IPV4(128,0,1,0)};    
-
-    // DATA test sans lecture écriture dans fichier csv
-    /* Device routeur1 = {{"Routeur maison"}, ROUTER, {.address = IPV4(192,168,1,1)}, {.address = IPV4(255,255,255,0)}, STATUS_ONLINE};
-    Device switch1 = {{"Switch maison"}, SWITCH, {.address = IPV4(192,168,1,2)}, {.address = IPV4(255,255,255,0)}, STATUS_ONLINE};
-    Device pc1 = {{"PC bureau"}, WORKSTATION, {.address = IPV4(192,168,1,10)}, {.address = IPV4(255,255,255,0)}, STATUS_OFFLINE};
-    Device printer1 = {{"Imprimante brother DCP-L3560CDW"}, PRINTER, {.address = IPV4(192,168,1,254)}, {.address = IPV4(255,255,255,0)}, STATUS_MAINTENANCE};
-    Device server1 = {{"NAS"}, SERVER, {.address = IPV4(192,168,1,2)}, {.address = IPV4(255,255,255,0)}, STATUS_FAILED};
-*/
-
+    
     // MENU PRINCIPAL
     do
     {
@@ -74,17 +63,10 @@ int main (void)
                 // stats
                 break;
             case 5 :
-                if(saveParkInCsv(&park, PATH_CSV_FILE) == 0)
-                    puts("\nSauvegarde du parc réussie");
-                else
-                    puts("\nEchec de la sauvegarde");
+                handleSavePark(&park);
                 break;
             case 6 :
-                int nbOfLoadedDevices = loadParkFromCsv(&park, PATH_CSV_FILE);
-                if( nbOfLoadedDevices > -1)
-                    printf("Chargement réussi de %d appareil(s)\n", nbOfLoadedDevices);
-                else
-                    puts("\nEchec du chargement");
+                handleLoadPark(&park);
                 break;
 
 #if DEBUG

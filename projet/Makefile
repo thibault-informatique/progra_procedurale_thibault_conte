@@ -9,7 +9,7 @@ CFLAGS	= -Wall -Wextra -Wpedantic -std=c23 -g -MMD -MP
 
 INC		= -Iinclude
 NAME	= bin/network_manager
-SRC		= src/device.c src/display.c src/main.c src/manager.c src/network.c 
+SRC		= src/device.c src/display.c src/file.c src/main.c src/manager.c src/network.c
 OBJ		= $(SRC:src/%.c=build/%.o) # transforme src/main.c en build/main.o, etc.
 
 all : $(NAME)
@@ -22,7 +22,7 @@ $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME) 
 
 #Compilation des fichiers sources en fichiers objets (factorisé)
-build/%.o : src/%.C
+build/%.o : src/%.c
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@ 
 
 -include $(wildcard build/*.d)

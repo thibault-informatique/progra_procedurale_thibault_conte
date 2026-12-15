@@ -10,6 +10,9 @@
 
 static bool isNetworkAddress(Ipv4 address, Ipv4 mask);
 static bool isBroadcastAddress(Ipv4 address, Ipv4 mask);
+
+/* CODEES mais pas utilisées
+
 static bool isLoopBackIPv4Address(Ipv4 address);
 static bool isLinkLocalIPv4Address(Ipv4 address);
 static bool isTestNetIPv4Address(Ipv4 address);
@@ -17,6 +20,7 @@ static bool isExperimentalAddress(Ipv4 address);
 static bool isMulticastAddress(Ipv4 address);
 static bool isLimitedBroadcast(Ipv4 address);
 static bool isThisNetworkAddress(Ipv4 address);
+*/
 
 // octet reçu (int) compris entre 0 et 255 => utilisé dans les saisies IPv4 en décimal
 bool isDecimalBetween0And255(const int nb)
@@ -96,46 +100,6 @@ bool isPrivateIPv4Address(Ipv4 address)
             (address.address >= IPV4(192,168,0,0) && address.address <= IPV4(192,168,255,255));
 }
 
-static bool isLoopBackIPv4Address(Ipv4 address)
-{
-    return (address.address >= IPV4(127,0,0,0) && address.address <= IPV4(127,255,255,255));
-}
-
-static bool isLinkLocalIPv4Address(Ipv4 address)
-{
-    return (address.address >= IPV4(169,254,0,0) && address.address <= IPV4(169,254,255,255));
-}
-
-
-static bool isTestNetIPv4Address(Ipv4 address)
-{
-            // TEST-NET 1
-    return (address.address >= IPV4(192,0,2,0) && address.address <= IPV4(192,0,2,255)) ||
-            // TEST-NET 2 et 3 (ajout IA)
-           (address.address >= IPV4(198,51,100,0) && address.address <= IPV4(198,51,100,255)) ||
-           (address.address >= IPV4(203,0,113,0) && address.address <= IPV4(203,0,113,255));
-}
-
-static bool isExperimentalAddress(Ipv4 address)
-{
-    return (address.address >= IPV4(240,0,0,0) && address.address <= IPV4(255,255,255,254));
-}
-
-static bool isMulticastAddress(Ipv4 address)
-{
-    return (address.address >= IPV4(224,0,0,0) && address.address <= IPV4(239,255,255,255));
-}
-
-static bool isLimitedBroadcast(Ipv4 address)
-{
-    return address.address == IPV4(255,255,255,255);
-}
-
-static bool isThisNetworkAddress(Ipv4 address)
-{
-    return address.address < IPV4(1,0,0,0);
-}
-
 // saisie user 'o' pour oui 'n' pour non
 bool userConfirmInput()
 {
@@ -172,8 +136,6 @@ bool userConfirmInput()
 // aide IA pour saisie sécurisée
 Return_code setHexaIpv4Address(Ipv4 *newIp)
 {
-    uint32_t address = 0;
-
     // 8 caractères pour ip en Hexa + \n + \0
     char buffer[10] = "";
 
@@ -334,3 +296,48 @@ Return_code calculateNetwork(Ipv4 address, Ipv4 mask, NetworkCalcul *results)
 
     return SUCCESS;
 }
+
+
+/* CODER MAIS PAS UTILISER
+
+static bool isLoopBackIPv4Address(Ipv4 address)
+{
+    return (address.address >= IPV4(127,0,0,0) && address.address <= IPV4(127,255,255,255));
+}
+
+static bool isLinkLocalIPv4Address(Ipv4 address)
+{
+    return (address.address >= IPV4(169,254,0,0) && address.address <= IPV4(169,254,255,255));
+}
+
+
+static bool isTestNetIPv4Address(Ipv4 address)
+{
+            // TEST-NET 1
+    return (address.address >= IPV4(192,0,2,0) && address.address <= IPV4(192,0,2,255)) ||
+            // TEST-NET 2 et 3 (ajout IA)
+           (address.address >= IPV4(198,51,100,0) && address.address <= IPV4(198,51,100,255)) ||
+           (address.address >= IPV4(203,0,113,0) && address.address <= IPV4(203,0,113,255));
+}
+
+static bool isExperimentalAddress(Ipv4 address)
+{
+    return (address.address >= IPV4(240,0,0,0) && address.address <= IPV4(255,255,255,254));
+}
+
+static bool isMulticastAddress(Ipv4 address)
+{
+    return (address.address >= IPV4(224,0,0,0) && address.address <= IPV4(239,255,255,255));
+}
+
+static bool isLimitedBroadcast(Ipv4 address)
+{
+    return address.address == IPV4(255,255,255,255);
+}
+
+static bool isThisNetworkAddress(Ipv4 address)
+{
+    return address.address < IPV4(1,0,0,0);
+}
+
+*/

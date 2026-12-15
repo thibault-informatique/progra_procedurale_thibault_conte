@@ -1,8 +1,6 @@
 # TODO 14/11/26
 
-4. Recherche, filtre, tri (consigne 3.2) : TYPE ET STATUT => à débugger
-
-4b. Calculs réseau à finir
+4. Calculs réseau à finir
 
 5. Partie statistiques du menu
 

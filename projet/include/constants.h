@@ -4,9 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define PARK_LENGTH 10
 #define DEVICE_NAME_LENGTH 50
-#define PART_OF_DEVICE_NAME_LENGTH 20
 #define DEBUG 1
 
 #define PATH_CSV_FILE "data/parc.csv"

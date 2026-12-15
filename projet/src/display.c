@@ -123,8 +123,8 @@ void displaySortSearchMenu(void)
 {
     puts(CYAN BOLD "\n\t\t Recherche / Tri / Filtre\n" RESET);
     puts("   1) Rechercher par nom          \t 2) Rechercher par adresse IP");
-    puts("   3) (Filtrer par type)            \t 4) (Filtrer par statut)");
-    puts("   5) Trier par adresse IP        \t 6) Afficher équipements");
+    puts("   3) Filtrer par type            \t 4) Filtrer par statut");
+    puts("   5) Trier par adresse IP        \t 6) Afficher équipements (parc si pas de tri) ");
     puts("\t\t 0) Revenir au menu principal");
 }
 
