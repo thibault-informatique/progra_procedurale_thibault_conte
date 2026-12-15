@@ -90,9 +90,15 @@ void displayMainPage(void)
     */
 }
 
-void displayDevicesMenu(void)
+void displayDevicesMenu(const Park *park)
 {
-    puts(CYAN BOLD "\n\t\t Gestion des appareils réseaux\n" RESET);    
+    assert(park != NULL);
+
+    puts(CYAN BOLD "\n\t\t Gestion des appareils réseaux\n" RESET);
+
+    if(park->nbOfDevice == 0)
+        puts("Le parc est vide\n");
+
     puts("   1) Ajouter un équipement    \t 2) Afficher un équipement");
     puts("   3) Modifier un équipement     4) Supprimer un équipement");
     puts("   5) Afficher le parc réseau");
@@ -121,21 +127,36 @@ void displayCrudMenu(Crud_display_choice crud)
      
 }
 
-void displaySortSearchMenu(void)
+void displaySortSearchMenu(const Park *park)
 {
+    assert(park != NULL);
+
     puts(CYAN BOLD "\n\t\t Recherche / Tri / Filtre\n" RESET);
+
+    if(park->nbOfDevice == 0)
+    {
+        puts("Le parc est vide\n");
+        return;
+    }
+
     puts("   1) Rechercher par nom          \t 2) Rechercher par adresse IP");
     puts("   3) Filtrer par type            \t 4) Filtrer par statut");
-    puts("   5) Trier par adresse IP        \t 6) Afficher équipements (parc si pas de tri) ");
+    puts("   5) Trier par adresse IP        \t 6) Afficher équipements (parc normal si pas de tri) ");
     puts("\t\t 0) Revenir au menu principal");
 }
 
 
 
-void displayNetworkCalculMenu(void)
+void displayNetworkCalculMenu(const Park *park)
 {
-    puts(CYAN BOLD "\n\t\t Calculs réseaux\n" RESET);    
-    puts("   1) Depuis un équipement ");   
+    assert(park != NULL);
+
+    puts(CYAN BOLD "\n\t\t Calculs réseaux\n" RESET);
+
+    if(park->nbOfDevice == 0)
+        puts("Le parc est vide\n");
+
+    puts("   1) Depuis un équipement ");
     puts("   2) Depuis une adresse\n");
 
 }

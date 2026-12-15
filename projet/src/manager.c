@@ -247,7 +247,7 @@ void handleDeviceMenu(Park *park)
     bool runningMenu = true;
     while(runningMenu)
     {
-        displayDevicesMenu();
+        displayDevicesMenu(park);
         getUserChoice(0,5,&userChoice);
         cleanBuffer();
 
@@ -287,10 +287,10 @@ void handleSortSearchMenu(Park *park)
 {
     assert(park != NULL);
 
-    // cas parc vide
+    // cas parc vide : on affiche le menu (en-tête cyan + "Le parc est vide") puis on quitte
     if(park->nbOfDevice == 0)
     {
-        puts("Le parc est vide\n");
+        displaySortSearchMenu(park);
         return;
     }
 
@@ -314,7 +314,7 @@ void handleSortSearchMenu(Park *park)
 
     while(runningMenu)
     {
-        displaySortSearchMenu();
+        displaySortSearchMenu(park);
         getUserChoice(0,6,&userChoice);
         cleanBuffer();              
 
@@ -445,7 +445,7 @@ void handleNetworkCalculMenu(Park *park)
     int userChoice = -1;
     int deviceIndexInPark = -2;
 
-    displayNetworkCalculMenu();
+    displayNetworkCalculMenu(park);
 
     getUserChoice(1,2,&userChoice);
     cleanBuffer();

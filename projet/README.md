@@ -2,10 +2,8 @@
 
 4. Calculs réseau à finir
 
-5. Partie statistiques du menu
 
 
-- algorithmes récursifs => tri par sélection récursif || recherche dichotomique récursive
 
 6. Vérifier tous les TODO
 
@@ -54,5 +52,7 @@ Décembre 2026
     -a : add a device
     -s: affiche le parc d'équipements
 
-- charger , sauvegarder des fichiers au choix
+- charger , sauvegarder permet de choisir le nom du fichier à sauvegarder/charger
+
+- algorithmes récursifs => tri par sélection récursif || recherche dichotomique récursive
 
