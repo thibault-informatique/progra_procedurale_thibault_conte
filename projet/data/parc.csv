@@ -1,4 +1,4 @@
-name;device_type;device_status;ipv4_address;subnet_mask;
+name;device_type;device_status;ipv4_address;subnetmask;
 Badgeuse entree;OTHER;ONLINE;192.168.90.10;255.255.255.0
 Camera arriere;OTHER;ONLINE;192.168.80.12;255.255.255.0
 Camera entree;OTHER;ONLINE;192.168.80.10;255.255.255.0

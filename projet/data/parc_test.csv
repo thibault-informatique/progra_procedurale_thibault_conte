@@ -1,4 +1,4 @@
-name;device_type;device_status;ipv4_address;subnet_mask;
+name;device_type;device_status;ipv4_address;subnetmask;
 Routeur maison;ROUTER;ONLINE;192.168.1.1;255.255.255.0
 Switch maison;SWITCH;ONLINE;192.168.1.2;255.255.255.0
 PC bureau;WORKSTATION;OFFLINE;192.168.1.10;255.255.255.0

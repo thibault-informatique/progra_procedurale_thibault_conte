@@ -1,16 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-
-#ifdef _WIN32
-    #include <windows.h>
-#endif
+#include <windows.h>
 
 #include "../include/constants.h"
 #include "../include/display.h"
-#include "../include/park.h"
 #include "../include/manager.h"
 #include "../include/network.h"
+#include "../include/park.h"
 
 int main (void)
 {
@@ -66,7 +63,6 @@ int main (void)
             case 6 :
                 handleLoadPark(&MainPark);
                 break;
-
 #if DEBUG
             case 7:                
                 puts("\nTest isValidMask \n"); 

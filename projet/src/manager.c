@@ -414,7 +414,7 @@ void handleSavePark(const Park *ParkPtr)
 {
     assert(ParkPtr != NULL);
 
-    if(saveParkInCsv(ParkPtr, PATH_CSV_FILE) == 0)
+    if(saveParkInCsv(ParkPtr, PATH_DEFAULT_CSV_FILE) == 0)
         puts("\nSauvegarde du parc réussie");
     else
         puts("\nEchec de la sauvegarde");
@@ -424,7 +424,7 @@ void handleLoadPark(Park *ParkPtr)
 {
     assert(ParkPtr != NULL);
 
-    int nbOfLoadedDevices = loadParkFromCsv(ParkPtr, PATH_CSV_FILE);
+    int nbOfLoadedDevices = loadParkFromCsv(ParkPtr, PATH_DEFAULT_CSV_FILE);
 
     if(nbOfLoadedDevices > -1)
         printf("Chargement réussi de %d appareil(s)\n", nbOfLoadedDevices);
@@ -432,18 +432,15 @@ void handleLoadPark(Park *ParkPtr)
         puts("\nEchec du chargement");
 }
 
-// TODO depuis une adresse
 void handleNetworkCalculMenu(Park *ParkPtr)
 {
     assert(ParkPtr != NULL);
 
     bool deviceChoose = false;
-    bool addressChoose = false;
 
     char deviceName[DEVICE_NAME_LENGTH];
 
     int userChoice = -1;
-    int deviceIndexInPark = -2;
 
     displayNetworkCalculMenu(ParkPtr);
 
@@ -453,49 +450,107 @@ void handleNetworkCalculMenu(Park *ParkPtr)
     // 1) depuis équipement
     if(userChoice == 1) 
     {
-        deviceChoose = true;
-
-        while(deviceChoose)
+        if(ParkPtr->nbOfDevice == 0)
+            puts("Le parc est vide: calcul depuis un équipement impossible.\n");
+        else
         {
-            displayChooseDeviceForNetworkCalcul();
-            getUserChoice(0,2,&userChoice);
-            cleanBuffer();
+            deviceChoose = true;
 
-            switch(userChoice)
+            while(deviceChoose)
             {
-                case 0: 
-                    deviceChoose = false;
-                    break;
-                case 1: 
-                    // récupérer le nom
-                    if(!getName(deviceName, DEVICE_NAME_LENGTH))
-                    {
+                displayChooseDeviceForNetworkCalcul();
+                getUserChoice(0,2,&userChoice);
+                cleanBuffer();
+
+                switch(userChoice)
+                {
+                    case 0: 
                         deviceChoose = false;
                         break;
-                    }
+                    case 1: 
+                        // récupérer le nom
+                        if(!getName(deviceName, DEVICE_NAME_LENGTH))
+                        {
+                            deviceChoose = false;
+                            break;
+                        }
 
-                    Device *Prev = NULL, *Current = NULL;
-                    // trouver le DevicePtr dans le parc
-                    if((deviceIndexInPark = findDeviceIntoList(ParkPtr, deviceName, &Prev, &Current)) < 0)
-                        deviceChoose = false;
-                    else
-                        // handleCalcul (Ipv4 Address)
-                        printf("Calcul prévu :-)\n");
-                    break;
-                case 2: 
-                    displayNameAndAddressFromPark(ParkPtr);
-                    break;
-                default :
-                    fprintf(stderr, "Erreur switchcase ds handleNewtorkCalculMenu()\n");
+                        Device *Prev = NULL, *Current = NULL;
+                        // trouver le device dans le parc
+                        if(findDeviceIntoList(ParkPtr, deviceName, &Prev, &Current) < 0)
+                        {
+                            fprintf(stdout, "Equipement non trouvé\n");
+                            deviceChoose = false;
+                        }
+                        else
+                            handleNetworkCalculFromDevice(Current);
+                        break;
+                    case 2: 
+                        displayNameAndAddressFromPark(ParkPtr);
+                        break;
+                    default :
+                        fprintf(stderr, "Erreur switchcase ds handleNewtorkCalculMenu()\n");
+                    
                 
-            
 
+                }
             }
         }
     }
     // 2) depuis saisie adresse réseau
     else
-        addressChoose = true;    
+        handleNetworkCalculFromAddress();
+}
+
+
+void handleNetworkCalculFromAddress(void)
+{
+    Ipv4 Address = {0};
+    Ipv4 Mask    = {0};
+    NetworkCalcul Results = {0};
+
+    Return_code result;
+
+    // saisie de l'adresse
+    displaySetDecimalIpv4Address();
+    fprintf(stdout, "- adresse:\n");
+    result = setDecimalIpv4Address(&Address);
+
+    // saisie du masque si l'adresse précédente est correcte
+    if(result == SUCCESS)
+    {
+        fprintf(stdout, "\n- masque de sous-réseau:\n");
+        result = setDecimalIpv4Address(&Mask);
+    }
+
+    // calcul réseau (valide aussi le masque via getNetworkAddress)
+    if(result == SUCCESS)
+        result = calculateNetwork(Address, Mask, &Results);
+
+    // en cas d'erreur, le message a déjà été affiché par printAddressError
+    if(result != SUCCESS)
+        return;
+
+    // affichage des résultats
+    printf("\n--- Résultat du calcul réseau ---\n");
+    displayNetworkCalculResults(Address, Mask, &Results);
+}
+
+// calcul réseau depuis un équipement du parc
+void handleNetworkCalculFromDevice(Device *DevicePtr)
+{
+    assert(DevicePtr != NULL);
+
+    NetworkCalcul Results = {0};
+
+    Return_code result = calculateNetwork(DevicePtr->ipAddress, DevicePtr->subnetMask, &Results);
+
+    // en cas d'erreur, le message a déjà été affiché par printAddressError
+    if(result != SUCCESS)
+        return;
+
+    printf("\n--- Résultat du calcul réseau pour %s ---\n", DevicePtr->name);
+    displayNetworkCalculResults(DevicePtr->ipAddress, DevicePtr->subnetMask, &Results);
 }
 
 

@@ -5,12 +5,12 @@
 #include <stdbool.h>
 
 #define DEVICE_NAME_LENGTH 50
-#define DEBUG 1
+#define DEBUG 0
 
-#define PATH_CSV_FILE "data/parc.csv"
+#define PATH_DEFAULT_CSV_FILE "data/parc.csv"
 
 
-// MACRO faciliter encodage IPv4 test
+// MACRO faciliter encodage IPv4 lors des jeux de tests
 #define IPV4(a,b,c,d) (((uint32_t) a << 24) | ((uint32_t) b << 16 ) | ((uint32_t) c << 8) | (uint32_t) d) 
 
 

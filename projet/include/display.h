@@ -3,6 +3,7 @@
 
 #include "park.h"
 #include "constants.h"
+#include "network.h"
 
 typedef enum: unsigned char
 {
@@ -68,8 +69,11 @@ void displayPark(Park *ParkPtr);
 
 void displayNameAndAddressFromPark(Park *ParkPtr);
 
-// page unique de statistiques du parc (calculs délégués à ParkPtr.c)
+// page unique de statistiques du parc (calculs délégués à park.c)
 void displayStat(const Park *ParkPtr);
+
+// affichage des résultats d'un calcul réseau
+void displayNetworkCalculResults(Ipv4 Address, Ipv4 Mask, const NetworkCalcul *Results);
 
 
 

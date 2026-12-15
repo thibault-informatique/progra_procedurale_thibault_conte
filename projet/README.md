@@ -9,6 +9,10 @@ Décembre 2026
 
 ## Choix pour le projet
 
+- au lancement du programme, le parc est vide:
+    - import d'un fichier csv de 50 équipements possibles depuis le menu principal
+    - ajout manuel d'un équipement à la fois possible
+    
 - encoder une adresse IP va de pair avec un encodage de masque de réseau et vice-versa
 
 ## Compilation via Makefile

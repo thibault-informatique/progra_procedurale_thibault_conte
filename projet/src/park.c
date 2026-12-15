@@ -401,14 +401,14 @@ int collectSubnetStats(const Park *ParkPtr, SubnetStat Subs[])
     {
         // le calcul réseau est délégué à network.c (pas de & brut ici)
         Ipv4 Net = {0};
-        if(getNetworkAddress(D->ipAddress, D->subnet_mask, &Net) != SUCCESS)
+        if(getNetworkAddress(D->ipAddress, D->subnetMask, &Net) != SUCCESS)
             continue; // masque invalide : on ignore ce DevicePtr
 
         int found = -1;
         for(int i = 0; i < nbSubnets; i++)
             // vérifie si couple adresse réseau / masque est connu
             if(Subs[i].networkAddress.address == Net.address &&
-               Subs[i].mask.address == D->subnet_mask.address)
+               Subs[i].mask.address == D->subnetMask.address)
             {
                 found = i;
                 break;
@@ -417,7 +417,7 @@ int collectSubnetStats(const Park *ParkPtr, SubnetStat Subs[])
         if(found == -1)
         {
             Subs[nbSubnets].networkAddress = Net;
-            Subs[nbSubnets].mask = D->subnet_mask;
+            Subs[nbSubnets].mask = D->subnetMask;
             Subs[nbSubnets].nbDevices = 1;
             nbSubnets++;
         }

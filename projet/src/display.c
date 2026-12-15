@@ -3,7 +3,6 @@
 #include <assert.h>
 
 #include "../include/display.h"
-#include "../include/compat.h"
 #include "../include/park.h"
 #include "../include/network.h"
 
@@ -68,10 +67,10 @@ void displayMainPage(void)
         " |  __/   |  _ <   | |_| |  | |_| |  | |___     | |\n"
         " |_|      |_| \\_\\   \\___/    \\___/   |_____|    |_|\n" RESET);
 
-    printf_s(CYAN BOLD "\t\t    Network Manager\n" RESET);
+    printf_s(CYAN BOLD "\t\t   Network Manager\n" RESET);
     printf_s(CYAN "----------------------------------------------------\n" RESET);
     printf_s(DIM "  Progra Procédurale | Décembre 26 | Thibault Conte\n\n" RESET); 
-    printf_s(BOLD "\t\t\t[ Menu ]\n" RESET);
+    printf_s(BOLD "\t\t    [ Menu ]\n" RESET);
     printf_s("   1) Gestion du parc     2) Recherche (filtre/tri)\n");
     printf_s("   3) Calculs réseau      4) Statistiques \n");
     printf_s("   5) Sauvegarde          6) Charger le parc \n");
@@ -152,9 +151,6 @@ void displayNetworkCalculMenu(const Park *ParkPtr)
     assert(ParkPtr != NULL);
 
     puts(CYAN BOLD "\n\t\t Calculs réseaux\n" RESET);
-
-    if(ParkPtr->nbOfDevice == 0)
-        puts("Le parc est vide\n");
 
     puts("   1) Depuis un équipement ");
     puts("   2) Depuis une adresse\n");
@@ -394,7 +390,7 @@ void printDevice(const Device *DevicePtr)
     printf("Adresse: ");
     printDecimalIpv4(DevicePtr->ipAddress);
     printf("\nMasque:  ");
-    printDecimalIpv4(DevicePtr->subnet_mask);
+    printDecimalIpv4(DevicePtr->subnetMask);
     printf("\nStatut:  ");
     printDeviceStatus(DevicePtr->status);
     putc('\n', stdout);
@@ -408,7 +404,7 @@ void printDeviceNameAndAddress(const Device *DevicePtr)
     printf("IP: ");
     printDecimalIpv4(DevicePtr->ipAddress);
     printf(" | Masque:  ");
-    printDecimalIpv4(DevicePtr->subnet_mask);
+    printDecimalIpv4(DevicePtr->subnetMask);
     putc('\n', stdout);
 }
 
@@ -460,7 +456,7 @@ void displayStat(const Park *ParkPtr)
         return;
     }
 
-    // calculs délégués à ParkPtr.c
+    // calculs délégués à park.c
     ParkStats Stats;
     computeParkStats(ParkPtr, &Stats);
 
@@ -516,4 +512,22 @@ void displayStat(const Park *ParkPtr)
     }
 
     free(Subs);
+}
+
+void displayNetworkCalculResults(Ipv4 Address, Ipv4 Mask, const NetworkCalcul *Results)
+{
+    assert(Results != NULL);
+
+    printf("Adresse saisie   : ");
+    printDecimalIpv4(Address);
+    putchar('\n');
+    printf("Masque           : ");
+    printDecimalIpv4(Mask);
+    printf("  (/%u)\n", Results->prefix);
+    printf("Adresse réseau   : ");
+    printDecimalIpv4(Results->networkAddress);
+    putchar('\n');
+    printf("Adresse broadcast: ");
+    printDecimalIpv4(Results->broadcastAddress);
+    putchar('\n');
 }

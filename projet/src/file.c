@@ -21,7 +21,7 @@ int saveParkInCsv(const Park *P, const char *filePath)
     if(file == NULL) { perror(filePath); return -1;}
 
     // 1) création en-tête fichier csv
-    fprintf(file, "name;device_type;device_status;ipv4_address;subnet_mask;\n");
+    fprintf(file, "name;device_type;device_status;ipv4_address;subnetmask;\n");
 
     // 2) insertion d'un DevicePtr par ligne
     for(const Device *Temp = P->header; Temp != NULL; Temp = Temp->suivant)
@@ -30,7 +30,7 @@ int saveParkInCsv(const Park *P, const char *filePath)
         getDeviceTypeFromEnumToString(Temp->type, deviceType);
         getDeviceStatusFromEnumToString(Temp->status, deviceStatus);
         getDeviceIpv4FromStructToString(Temp->ipAddress, deviceAddress);
-        getDeviceIpv4FromStructToString(Temp->subnet_mask, deviceSubnetMask);
+        getDeviceIpv4FromStructToString(Temp->subnetMask, deviceSubnetMask);
 
         fprintf(file,"%s;%s;%s;%s;%s\n",
             Temp->name,
@@ -89,7 +89,7 @@ int loadParkFromCsv(Park *P, const char *filePath)
         numLigne++;
 
         // récupération des valeurs d'une ligne du fichier .csv
-        // "name;device_type;device_status;ipv4_address;subnet_mask;"
+        // "name;device_type;device_status;ipv4_address;subnetmask;"
 
         // si ligne anormale, on la saute
         // [^;\r\n] pour exclure si dernier caractère retour à la ligne dans ligne du .csv
@@ -119,7 +119,7 @@ int loadParkFromCsv(Park *P, const char *filePath)
                 return -1;
             }
 
-            if(getDeviceIpv4FromStringToStruct(deviceSubnetMask, &Temp.subnet_mask) != SUCCESS)
+            if(getDeviceIpv4FromStringToStruct(deviceSubnetMask, &Temp.subnetMask) != SUCCESS)
             {
                 fprintf(stderr, "Erreur conversion IPv4 de string vers struct dans chargerparc()");
                 fclose(f);

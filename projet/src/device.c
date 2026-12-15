@@ -49,7 +49,7 @@ Return_code setDeviceIpAddressAndMask(Device *DevicePtr, Ipv4 Address, Ipv4 Mask
     if(result == SUCCESS)
     {
         DevicePtr->ipAddress = Address;
-        DevicePtr->subnet_mask = Mask;
+        DevicePtr->subnetMask = Mask;
     }
     // Retour du return code (SUCCESS ou ERR détaillée)
     return result;
@@ -86,7 +86,7 @@ Return_code initDevice(Device *DevicePtr, const char name[], Device_type type, I
     strcpy(DevicePtr->name, name);
     DevicePtr->type = type;    
     DevicePtr->ipAddress = Ip;
-    DevicePtr->subnet_mask = Mask;
+    DevicePtr->subnetMask = Mask;
     DevicePtr->status = status;
 
     return SUCCESS;

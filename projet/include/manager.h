@@ -43,6 +43,12 @@ void handleLoadPark(Park *ParkPtr);
 
 void handleNetworkCalculMenu(Park *ParkPtr);
 
+// calcul réseau depuis une adresse saisie au clavier (indépendant du parc)
+void handleNetworkCalculFromAddress(void);
+
+// calcul réseau depuis un équipement du parc
+void handleNetworkCalculFromDevice(Device *DevicePtr);
+
 //void handleAddDevce(Park *ParkPtr);
 void handleAddDevice(Park *ParkPtr);
 

@@ -71,7 +71,7 @@
         char name[DEVICE_NAME_LENGTH];
         Device_type type;
         Ipv4 ipAddress;
-        Ipv4 subnet_mask;
+        Ipv4 subnetMask;
         Device_status status;
 
         struct Device *suivant;
