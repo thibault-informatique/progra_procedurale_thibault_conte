@@ -11,8 +11,6 @@
 
 7. Ecriture correcte du README.md : para par ex lors de l'éxecution du programme
 
-8. Vérifier makefile
-
 9. Passer paramètres en arguments lors de l'exécution du programme 
 
 0. Amélioration:

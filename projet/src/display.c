@@ -3,7 +3,7 @@
 
 #include "../include/display.h"
 #include "../include/compat.h"
-#include "../include/device.h"
+#include "../include/park.h"
 
 #define GREEN "\033[32m"
 #define CYAN  "\033[36m"

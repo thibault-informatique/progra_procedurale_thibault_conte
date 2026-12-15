@@ -1,7 +1,7 @@
 #ifndef DISPLAY_H
 #define DISPLAY_H
 
-#include "device.h"
+#include "park.h"
 #include "constants.h"
 
 typedef enum: unsigned char

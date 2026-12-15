@@ -8,7 +8,7 @@
 
 #include "../include/constants.h"
 #include "../include/display.h"
-#include "../include/device.h"
+#include "../include/park.h"
 #include "../include/manager.h"
 #include "../include/network.h"
 

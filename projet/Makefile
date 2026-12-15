@@ -9,7 +9,7 @@ CFLAGS	= -Wall -Wextra -Wpedantic -std=c23 -g -MMD -MP
 
 INC		= -Iinclude
 NAME	= bin/network_manager
-SRC		= src/device.c src/display.c src/file.c src/main.c src/manager.c src/network.c
+SRC		= src/device.c src/display.c src/file.c src/main.c src/manager.c src/network.c src/park.c
 OBJ		= $(SRC:src/%.c=build/%.o) # transforme src/main.c en build/main.o, etc.
 
 all : $(NAME)
@@ -30,8 +30,12 @@ build/%.o : src/%.c
 # si des fichiers de dépendance existe charge les
 
 .PHONY: clean run
+
+# Nettoyage 
+ifeq ($(OS),Windows_NT)
 clean:
-# Linux
-# rm -rf build/* bin/*
-	del /s /q  "build\*" "bin\*" 
-# attention très dangereux si variables $(DIR)/* et que vide => car équivaudrait à la racine système -rf /*
+	del /f /q *.o $(NAME)
+else
+clean:
+	rm -f *.o $(NAME)
+endif

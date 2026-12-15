@@ -1,7 +1,7 @@
 #ifndef MANAGER_H
 #define MANAGER_H
 
-#include "device.h"
+#include "park.h"
 #include "constants.h"
 
 void cleanBuffer();
