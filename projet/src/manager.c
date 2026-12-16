@@ -315,7 +315,7 @@ void handleSortSearchMenu(Park *ParkPtr)
     while(runningMenu)
     {
         displaySortSearchMenu(ParkPtr);
-        getUserChoice(0,6,&userChoice);
+        getUserChoice(0,7,&userChoice);
         cleanBuffer();              
 
         switch(userChoice)
@@ -401,6 +401,15 @@ void handleSortSearchMenu(Park *ParkPtr)
                 else
                     displayPark(ParkPtr);        
                 break;
+
+            case 7: // tri par nom : affichage via le tableau de pointeurs trié
+            {
+                sortDeviceByName(ParkPtr, tab, n);
+                newTabLength = n;
+                puts("Equipements ordonnés par nom croissant");
+                isParkCopyInTab = true;
+                break;
+            }
 
             default :
                 fprintf(stderr, "Erreur switchcase handleSortSearchMenu()\n");

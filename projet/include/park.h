@@ -40,6 +40,7 @@ void freePark(Park *ParkPtr);
 // Le tri par IP servira uniquement à faire une recherche (tri par sélection vu la cinquantaine d'équipements)
 // tri plus élaboré nécessaire si des centaines voir des milliers d'équipements à traiter
 void sortDeviceByIp(const Park *ParkPtr, Device* tab[], int n);
+void sortDeviceByName(const Park *ParkPtr, Device* tab[], int n);
 
 void searchDeviceByType(const Park *ParkPtr, Device* tab[], int tabLength, Device_type searchType, int *nbOfCopiedDevices);
 void searchDeviceByStatus(const Park *ParkPtr, Device* tab[], int tabLength, Device_status searchStatus, int *nbOfCopiedDevices);

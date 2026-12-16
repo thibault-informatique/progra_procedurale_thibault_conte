@@ -14,6 +14,7 @@
 
 static void swapDevice(Device *t[], int tabLength, int i, int j);
 static void selectionSortByIp(Device *t[], int n);
+static void selectionSortByName(Device *t[], int n);
 
 /****************************
 ******  CRUD  PARK TAB  *****
@@ -277,6 +278,57 @@ void sortDeviceByIp(const Park *ParkPtr, Device* tab[], int n)
 
     // on trie les devices basés sur leur adresse Ip
     selectionSortByIp(tab,n);
+}
+
+// on prend un élément à G, dans tous ceux à sa D on cherche le plus petit nom (ordre alphabétique)
+// si le min est plus petit que l'élément à G, on les échange
+// on parcoure tout le tableau ainsi
+static void selectionSortByName(Device *t[], int n)
+{
+    assert(t != NULL && n > 0);
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        int minIdx = i;
+
+        for (int j = i + 1; j < n; j++)
+        {
+            // on recherche le plus petit nom en commençant à DevicePtr i + 1
+            if (strcmp(t[j]->name, t[minIdx]->name) < 0)
+            {
+                minIdx = j;
+            }
+        }
+
+        // si le min n'est pas tout à G, on permute; sinon, il est déjà à la bonne place
+        if(minIdx != i)
+        {
+            swapDevice(t, n, i, minIdx);
+        }
+    }
+}
+
+// tri par sélection pour ordonner par nom croissant (ordre alphabétique)
+// stockage dans tab de pointeurs DevicePtr
+void sortDeviceByName(const Park *ParkPtr, Device* tab[], int n)
+{
+    assert(ParkPtr != NULL && tab != NULL && n >= 0 && ParkPtr->nbOfDevice == n);
+
+    // cas parc vide
+    if (ParkPtr->nbOfDevice == 0)
+    {
+        printf("Le parc est vide\n");
+        return;
+    }
+
+    Device *Current = ParkPtr->header;
+
+    // on copie les pointeurs des devices du parc dans le tableau
+    for (int i = 0; i < n; i++, Current = Current->suivant)
+        tab[i] = Current;
+
+    // on trie les devices basés sur leur nom
+    selectionSortByName(tab,n);
 }
 
 
