@@ -168,7 +168,7 @@ bool removeDeviceFromList(Park *ParkPtr, const char name[])
     Device *Prev = NULL;
     Device *Current = ParkPtr->header;
 
-    if(!findDeviceIntoList(ParkPtr, name, &Prev, &Current))
+    if(findDeviceIntoList(ParkPtr, name, &Prev, &Current) != 0)
     {
         fprintf(stdout, "Equipement non trouvé\n");
         return false;

@@ -603,7 +603,7 @@ void handleReadDevice(Park *ParkPtr)
     Device *Prev = NULL;
     Device *CurrentDevice = NULL;
 
-    if(!findDeviceIntoList(ParkPtr, deviceName, &Prev, &CurrentDevice))
+    if(findDeviceIntoList(ParkPtr, deviceName, &Prev, &CurrentDevice) != 0)
         fprintf(stdout,"Equipement non trouvé\n");
     else
         printDevice(CurrentDevice);
@@ -678,6 +678,7 @@ void handleUpdateDevice(Park *ParkPtr)
 
                 do
                 {
+                   retry = 0;
                    if((result = handleCreateOrUpdateName(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
@@ -691,6 +692,7 @@ void handleUpdateDevice(Park *ParkPtr)
             case 2: 
                 do
                 {
+                   retry = 0;
                    if((result = handleCreateOrUpdateType(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
@@ -704,6 +706,7 @@ void handleUpdateDevice(Park *ParkPtr)
             case 3: 
                 do
                 {
+                   retry = 0;
                    if((result = handleCreateOrUpdateAddressAndMask(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
@@ -717,6 +720,7 @@ void handleUpdateDevice(Park *ParkPtr)
             case 4:
                  do
                 {
+                   retry = 0;
                    if((result = handleCreateOrUpdateStatus(CurrentDevice)) != SUCCESS)
                    {
                         displayMessageReturnCode(result);
